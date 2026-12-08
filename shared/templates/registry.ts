@@ -146,16 +146,128 @@ const modernDefaults: TemplateConfig = {
   }
 }
 
+
+/**
+ * Membuat default config untuk renderer baru.
+ * Menggunakan struktur classic sebagai baseline agar seluruh block selalu tersedia.
+ */
+function createThemeDefaults(options: {
+  palette: TemplateConfig['palette']
+  fontHeading: HeadingFont
+  fontBody: BodyFont
+  lightText?: boolean
+}): TemplateConfig {
+  const blocks = Object.fromEntries(
+    DESIGN_BLOCKS.map((key) => [
+      key,
+      {
+        ...classicDefaults.blocks[key],
+        ...(options.lightText ? { tone: 'light' as const } : {}),
+      },
+    ]),
+  ) as TemplateConfig['blocks']
+
+  return {
+    palette: options.palette,
+    fontHeading: options.fontHeading,
+    fontBody: options.fontBody,
+    sections: { ...allSections },
+    order: [...defaultOrder],
+    blocks,
+  }
+}
+
+
 /** Registry renderer. Menambah renderer baru = menambah entri di sini + komponen di app/components/invitation/templates. */
 export const RENDERERS = {
-  'classic-elegant': { key: 'classic-elegant', name: 'Classic Elegant', description: 'Tipografi serif, tata letak terpusat, nuansa krem dan emas.', supportedSections: SECTION_IDS, defaultConfig: classicDefaults },
-  'modern-minimalist': { key: 'modern-minimalist', name: 'Modern Minimalist', description: 'Bersih dan lega, sans-serif tebal, fokus pada foto.', supportedSections: SECTION_IDS, defaultConfig: modernDefaults }
+  'classic-elegant': {
+    key: 'classic-elegant',
+    name: 'Classic Elegant',
+    description: 'Tipografi serif, tata letak terpusat, nuansa krem dan emas.',
+    supportedSections: SECTION_IDS,
+    defaultConfig: classicDefaults,
+  },
+
+  'modern-minimalist': {
+    key: 'modern-minimalist',
+    name: 'Modern Minimalist',
+    description: 'Bersih dan lega, sans-serif tebal, fokus pada foto.',
+    supportedSections: SECTION_IDS,
+    defaultConfig: modernDefaults,
+  },
+
+  javanese: {
+    key: 'javanese',
+    name: 'Javanese Heritage',
+    description: 'Nuansa adat Jawa klasik dengan latar hitam pekat dan aksen emas berkilau.',
+    supportedSections: SECTION_IDS,
+    defaultConfig: createThemeDefaults({
+      palette: {
+        primary: '#0d0d0d',
+        accent: '#d4af37',
+        background: '#0d0d0d',
+        surface: '#1a1a1a',
+        text: '#f5f5f5',
+        muted: '#a0a0a0',
+      },
+      fontHeading: 'playfair',
+      fontBody: 'lora',
+      lightText: true,
+    }),
+  },
+
+  'royal-islamic': {
+    key: 'royal-islamic',
+    name: 'Royal Islamic',
+    description: 'Nuansa klasik Islami dengan lengkungan kubah masjid, aksen emas, dan hijau sage.',
+    supportedSections: SECTION_IDS,
+    defaultConfig: createThemeDefaults({
+      palette: {
+        primary: '#2A3C24',
+        accent: '#C6A969',
+        background: '#F9F7F2',
+        surface: '#FFFFFF',
+        text: '#2A3C24',
+        muted: '#5F6F52',
+      },
+      fontHeading: 'cormorant',
+      fontBody: 'jakarta',
+    }),
+  },
+
+  'dusty-rose': {
+    key: 'dusty-rose',
+    name: 'Dusty Rose & Gold',
+    description: 'Tema mewah dengan sentuhan Dusty Rose dan aksen emas, dilengkapi lengkungan kubah masjid.',
+    supportedSections: SECTION_IDS,
+    defaultConfig: createThemeDefaults({
+      palette: {
+        primary: '#5d3a41',
+        accent: '#c9a24b',
+        background: '#fdf8f3',
+        surface: '#ffffff',
+        text: '#4b3a3e',
+        muted: '#8d757c',
+      },
+      fontHeading: 'cormorant',
+      fontBody: 'jakarta',
+    }),
+  },
 } as const satisfies Record<string, RendererDefinition>
 
 export type RendererKey = keyof typeof RENDERERS
-export const RENDERER_KEYS = Object.keys(RENDERERS) as [RendererKey, ...RendererKey[]]
-export const isRendererKey = (k: string): k is RendererKey => k in RENDERERS
-export const getRenderer = (k: string): RendererDefinition => (isRendererKey(k) ? RENDERERS[k] : RENDERERS['classic-elegant'])
+export const RENDERER_KEYS = Object.keys(RENDERERS) as [
+  RendererKey,
+  ...RendererKey[],
+]
+
+export const isRendererKey = (k: string): k is RendererKey =>
+  Object.hasOwn(RENDERERS, k)
+
+export const getRenderer = (k: string): RendererDefinition =>
+  isRendererKey(k)
+    ? RENDERERS[k]
+    : RENDERERS['classic-elegant']
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 

@@ -38,16 +38,16 @@ async function submit() {
       <span>{{ formError }}</span>
     </div>
 
-    <FormField label="Email" for="email" :error="errors.email">
+    <FormsFormField label="Email" for="email" :error="errors.email">
       <input id="email" v-model="form.email" class="input" type="email" inputmode="email" autocomplete="username"
         placeholder="nama@email.com" :aria-invalid="errors.email ? true : undefined"
         :aria-describedby="errors.email ? 'email-error' : undefined">
-    </FormField>
+    </FormsFormField>
 
-    <FormField label="Password" for="password" :error="errors.password">
-      <FormPasswordInput id="password" v-model="form.password" autocomplete="current-password"
+    <FormsFormField label="Password" for="password" :error="errors.password">
+      <FormsFormPasswordInput id="password" v-model="form.password" autocomplete="current-password"
         placeholder="Masukkan password" :invalid="!!errors.password" />
-    </FormField>
+    </FormsFormField>
 
     <div class="-mt-1.5 flex items-center justify-between gap-3">
       <label class="check"><input v-model="form.remember" type="checkbox"> Ingat saya</label>

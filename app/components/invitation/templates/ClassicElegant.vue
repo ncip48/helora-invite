@@ -6,5 +6,5 @@ defineProps<{ data: InvitationRenderData; config: RenderConfig; preview?: boolea
 </script>
 
 <template>
-  <TplDocument :data="data" :config="config" :preview="preview" :fullscreen="fullscreen" flavor="classic" />
+  <InvitationTplDocument :data="data" :config="config" :preview="preview" :fullscreen="fullscreen" flavor="classic" />
 </template>

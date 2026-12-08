@@ -1,0 +1,44 @@
+{
+  "name": "helora-invite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1185.0",
+    "@prisma/client": "^6.0.0",
+    "@vueuse/core": "^13.0.0",
+    "@vueuse/nuxt": "^13.0.0",
+    "argon2": "^0.43.0",
+    "date-fns": "^4.1.0",
+    "fast-xml-parser": "^4.5.7",
+    "lucide-vue-next": "^0.540.0",
+    "nuxt": "^4.0.0",
+    "sharp": "^0.34.5",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "prisma": "^6.0.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

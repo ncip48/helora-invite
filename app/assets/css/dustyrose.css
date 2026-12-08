@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Tema: Dusty Rose & Gold (Luxury, Islami, sentuhan Jawa-Minang)
+   ========================================================================== */
+
+.tpl-dusty-rose {
+  /* Token Desain */
+  --dr-cream: #fdf8f3;
+  --dr-rose-100: #f7e9e5;
+  --dr-rose-300: #e2bdbc;
+  --dr-rose-500: #c08387;
+  --dr-rose-700: #9c5f66;
+  --dr-rose-900: #5d3a41;
+  --dr-gold-300: #e9d3a3;
+  --dr-gold-500: #c9a24b;
+  --dr-gold-600: #a9823a;
+  --dr-ink: #4b3a3e;
+  --dr-muted: #8d757c;
+  
+  --dr-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --dr-script: "Great Vibes", cursive;
+  --dr-sans: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --dr-arabic: "Amiri", serif;
+
+  /* Ornamen Motif */
+  --dr-kawung: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23a9823a' stroke-width='1' opacity='0.10'%3E%3Cellipse cx='28' cy='13' rx='8' ry='12'/%3E%3Cellipse cx='28' cy='43' rx='8' ry='12'/%3E%3Cellipse cx='13' cy='28' rx='12' ry='8'/%3E%3Cellipse cx='43' cy='28' rx='12' ry='8'/%3E%3Ccircle cx='28' cy='28' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  --dr-songket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'%3E%3Cpath d='M13 2 L21 7 L13 12 L5 7 Z' fill='none' stroke='%23c9a24b' stroke-width='1.1'/%3E%3Ccircle cx='13' cy='7' r='1.1' fill='%23c9a24b'/%3E%3C/svg%3E");
+
+  background-color: var(--dr-cream);
+  background-image: var(--dr-kawung);
+  color: var(--dr-ink);
+  font-family: var(--dr-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ================= SAMPUL / COVER ================= */
+.tpl-dusty-rose .dr-cover {
+  @apply fixed inset-0 z-[200] grid place-items-center overflow-hidden transition-all duration-1000 ease-in-out;
+}
+.tpl-dusty-rose .dr-cover--leaving {
+  @apply -translate-y-full opacity-0 pointer-events-none;
+}
+.tpl-dusty-rose .dr-cover-bg {
+  @apply absolute inset-0 w-full h-full object-cover;
+  transform: scale(1.06);
+  animation: slowZoom 22s ease-in-out infinite alternate;
+}
+.tpl-dusty-rose .dr-cover-veil {
+  @apply absolute inset-0;
+  background: linear-gradient(180deg, rgba(56, 27, 34, 0.62) 0%, rgba(56, 27, 34, 0.34) 42%, rgba(56, 27, 34, 0.78) 100%),
+              radial-gradient(120% 70% at 50% 100%, rgba(156, 95, 102, 0.35), transparent 60%);
+}
+.tpl-dusty-rose .dr-cover-content {
+  @apply relative text-center text-white px-6 w-full max-w-[420px] flex flex-col items-center z-10;
+}
+.tpl-dusty-rose .dr-cover-lead { @apply text-[1.8rem] leading-tight text-[var(--dr-gold-300)] mb-2; font-family: var(--dr-script); }
+.tpl-dusty-rose .dr-cover-names { @apply text-[2.7rem] md:text-[4.3rem] leading-[1.08] mt-2 mb-4; font-family: var(--dr-serif); text-shadow: 0 4px 30px rgba(0,0,0,0.35); }
+.tpl-dusty-rose .dr-cover-date { @apply text-[0.68rem] tracking-[0.4em] uppercase text-white/90 mt-2; }
+.tpl-dusty-rose .dr-amp { font-family: var(--dr-script); color: var(--dr-gold-500); padding: 0 0.08em; }
+
+/* Tamu */
+.tpl-dusty-rose .dr-glass {
+  @apply bg-white/10 border border-[#e9d3a3]/45 backdrop-blur-md;
+}
+.tpl-dusty-rose .dr-cover-guest {
+  @apply mt-8 mb-6 px-8 py-4 rounded-2xl w-full;
+}
+.tpl-dusty-rose .dr-guest-label { @apply text-[0.62rem] tracking-[0.3em] uppercase text-[var(--dr-gold-300)]; }
+.tpl-dusty-rose .dr-guest-sub { @apply text-[0.72rem] text-white/85 mt-1; }
+.tpl-dusty-rose .dr-guest-name { @apply text-[1.7rem] text-white leading-tight mt-1 break-words; font-family: var(--dr-script); }
+
+/* Tombol Emas */
+.tpl-dusty-rose .dr-btn {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-[0.72rem] font-bold tracking-[0.22em] uppercase transition-all duration-300;
+  background: linear-gradient(135deg, #b98a35, #e9d3a3 45%, #c9a24b 90%);
+  color: #443114;
+  box-shadow: 0 14px 30px -10px rgba(169, 130, 58, 0.55);
+}
+.tpl-dusty-rose .dr-btn:hover { @apply -translate-y-0.5; box-shadow: 0 20px 38px -12px rgba(169, 130, 58, 0.65); }
+.tpl-dusty-rose .dr-btn svg { @apply w-4 h-4 stroke-[#443114] stroke-[1.6] fill-none; }
+
+/* Animasi Cover */
+.tpl-dusty-rose .dr-anim { opacity: 0; transform: translateY(26px); animation: coverIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: var(--delay, 0s); }
+
+/* ================= MAIN PAGE ================= */
+.tpl-dusty-rose .dr-page { @apply relative z-10; }
+.tpl-dusty-rose .dr-sec { @apply py-20 relative; }
+.tpl-dusty-rose .dr-tint { background: linear-gradient(180deg, rgba(247, 233, 229, 0) 0%, rgba(247, 233, 229, 0.65) 18%, rgba(247, 233, 229, 0.65) 82%, rgba(247, 233, 229, 0) 100%); }
+.tpl-dusty-rose .dr-container { @apply mx-auto w-full max-w-[560px] px-6; }
+.tpl-dusty-rose .dr-container--wide { @apply mx-auto w-full max-w-[980px] px-6; }
+
+/* Header Section */
+.tpl-dusty-rose .dr-sec-head { @apply text-center mb-10; }
+.tpl-dusty-rose .dr-eyebrow { @apply text-[0.66rem] tracking-[0.34em] uppercase text-[var(--dr-gold-600)] mb-2; }
+.tpl-dusty-rose .dr-sec-title { @apply text-3xl md:text-4xl text-[var(--dr-rose-900)] leading-tight; font-family: var(--dr-serif); font-weight: 600; }
+.tpl-dusty-rose .dr-songket { @apply h-3.5 w-[148px] mx-auto mt-4 opacity-90; background-image: var(--dr-songket); background-repeat: repeat-x; background-position: center; }
+
+/* Ornamen */
+.tpl-dusty-rose .dr-orn-star { @apply w-5 h-5 fill-[var(--dr-gold-500)] mx-auto mb-4; }
+.tpl-dusty-rose .dr-divider { @apply flex items-center justify-center gap-3 max-w-[300px] mx-auto my-6; }
+.tpl-dusty-rose .dr-divider .line { @apply h-px flex-1 bg-gradient-to-r from-transparent to-[var(--dr-gold-500)]; }
+.tpl-dusty-rose .dr-divider .line:last-child { @apply bg-gradient-to-r from-[var(--dr-gold-500)] to-transparent; }
+.tpl-dusty-rose .dr-divider--light .line { @apply to-[var(--dr-gold-300)]; }
+.tpl-dusty-rose .dr-divider--light .line:last-child { @apply from-[var(--dr-gold-300)]; }
+.tpl-dusty-rose .dr-divider--light .dr-orn-star { @apply fill-[var(--dr-gold-300)]; }
+
+/* Bismillah & Card */
+.tpl-dusty-rose .dr-bismillah { @apply text-2xl md:text-3xl text-[var(--dr-rose-700)] text-center mb-6; font-family: var(--dr-arabic); }
+.tpl-dusty-rose .dr-card { @apply bg-white border border-[var(--dr-gold-500)]/35 rounded-[20px] p-8 text-center relative shadow-[0_24px_50px_-18px_rgba(93,58,65,0.22)]; }
+.tpl-dusty-rose .dr-card::before, .tpl-dusty-rose .dr-card::after { content: ""; @apply absolute w-6 h-6 pointer-events-none; }
+.tpl-dusty-rose .dr-card::before { @apply top-2 left-2 border-t border-l border-[var(--dr-gold-500)]; }
+.tpl-dusty-rose .dr-card::after { @apply bottom-2 right-2 border-b border-r border-[var(--dr-gold-500)]; }
+.tpl-dusty-rose .dr-quote-ar { @apply text-xl leading-[2.15] text-[var(--dr-rose-900)] mb-4; font-family: var(--dr-arabic); }
+.tpl-dusty-rose .dr-quote-id { @apply text-sm font-light text-[var(--dr-muted)] leading-relaxed mb-4; }
+.tpl-dusty-rose .dr-quote-src { @apply text-base italic text-[var(--dr-gold-600)]; font-family: var(--dr-serif); }
+
+/* Bingkai Arch (Kubah Masjid) */
+.tpl-dusty-rose .dr-arch {
+  @apply p-2.5 border border-[var(--dr-gold-500)]/55 bg-gradient-to-b from-[var(--dr-gold-300)]/35 to-white/90 relative;
+  border-radius: 999px 999px 22px 22px;
+}
+.tpl-dusty-rose .dr-arch::before {
+  content: ""; @apply absolute inset-1 border border-[var(--dr-gold-500)]/40 pointer-events-none;
+  border-radius: 999px 999px 18px 18px;
+}
+.tpl-dusty-rose .dr-arch img { @apply w-full h-full object-cover; border-radius: 990px 990px 14px 14px; }
+.tpl-dusty-rose .dr-hero-photo { @apply w-[76%] max-w-[330px] aspect-[4/5] mx-auto mt-2; }
+
+.tpl-dusty-rose .dr-hero-names { @apply text-3xl md:text-4xl text-[var(--dr-rose-900)] text-center mt-6 mb-2; font-family: var(--dr-serif); font-weight: 600; line-height: 1.15; }
+.tpl-dusty-rose .dr-hero-date { @apply text-[0.7rem] tracking-[0.3em] uppercase text-[var(--dr-gold-600)] text-center; }
+
+/* ================= MEMPELAI ================= */
+.tpl-dusty-rose .dr-p-grid { @apply grid gap-8; }
+@media (min-width: 860px) { .tpl-dusty-rose .dr-p-grid { grid-template-columns: 1fr auto 1fr; align-items: center; } }
+.tpl-dusty-rose .dr-p-card { @apply text-center p-8; }
+.tpl-dusty-rose .dr-p-card :deep(.tpl-partner-photo) {
+  @apply w-[72%] max-w-[270px] aspect-[3/4] mx-auto mt-5 rounded-t-full rounded-b-[22px] border border-[var(--dr-gold-500)]/55 bg-gradient-to-b from-[var(--dr-gold-300)]/35 to-white/90 p-2.5 relative shadow-lg;
+}
+.tpl-dusty-rose .dr-p-card :deep(.tpl-partner-photo img) { @apply rounded-t-full rounded-b-[14px] object-cover; }
+.tpl-dusty-rose .dr-p-card :deep(h3) { @apply text-[1.85rem] text-[var(--dr-rose-900)] mt-6 mb-2; font-family: var(--dr-serif); font-weight: 600; }
+.tpl-dusty-rose .dr-p-card :deep(p) { @apply text-[0.85rem] font-light text-[var(--dr-muted)] max-w-[330px] mx-auto; }
+.tpl-dusty-rose .dr-gunungan { @apply w-14 mx-auto text-[var(--dr-gold-500)] opacity-85; }
+.tpl-dusty-rose .dr-gunungan svg { @apply w-full h-auto; }
+
+/* ================= ACARA (EVENTS) ================= */
+.tpl-dusty-rose .dr-events-wrapper :deep(.tpl-card) {
+  @apply text-center p-8 mb-6 border border-[var(--dr-gold-500)]/35 rounded-[20px] bg-white shadow-[0_24px_50px_-18px_rgba(93,58,65,0.22)] relative;
+}
+.tpl-dusty-rose .dr-events-wrapper :deep(.tpl-card::before) { content: ""; @apply absolute top-2 left-2 w-6 h-6 border-t border-l border-[var(--dr-gold-500)] pointer-events-none; }
+.tpl-dusty-rose .dr-events-wrapper :deep(.tpl-card::after) { content: ""; @apply absolute bottom-2 right-2 w-6 h-6 border-b border-r border-[var(--dr-gold-500)] pointer-events-none; }
+.tpl-dusty-rose .dr-events-wrapper :deep(h3) { @apply text-[1.55rem] text-[var(--dr-rose-900)] mb-2; font-family: var(--dr-serif); font-weight: 600; }
+.tpl-dusty-rose .dr-events-wrapper :deep(.tpl-btn-ghost) { @apply mt-4 border-[var(--dr-gold-500)]/55 text-[var(--dr-gold-600)] bg-white/75 rounded-full px-6 py-2.5 text-[0.7rem] font-semibold tracking-[0.2em] uppercase transition hover:bg-[var(--dr-rose-100)]; }
+
+/* ================= GALERI ================= */
+.tpl-dusty-rose .dr-gallery-wrapper :deep(.tpl-gallery) { @apply columns-2 md:columns-3 gap-4; }
+.tpl-dusty-rose .dr-gallery-wrapper :deep(button) { @apply mb-4 rounded-[18px] overflow-hidden border border-[var(--dr-gold-500)]/35 shadow-lg break-inside-avoid; }
+.tpl-dusty-rose .dr-gallery-wrapper :deep(img) { @apply w-full transition-transform duration-700 hover:scale-105; }
+
+/* ================= RSVP & FORM ================= */
+.tpl-dusty-rose .dr-form-wrapper :deep(.tpl-input), 
+.tpl-dusty-rose .dr-form-wrapper :deep(.tpl-choice) {
+  @apply rounded-xl border border-[var(--dr-gold-500)]/45 bg-white p-3 text-sm text-[var(--dr-ink)] focus:outline-none focus:border-[var(--dr-rose-500)] focus:ring-4 focus:ring-[var(--dr-rose-500)]/15;
+}
+.tpl-dusty-rose .dr-form-wrapper :deep(.tpl-choice:has(:checked)) { @apply bg-[var(--dr-gold-500)] text-white border-[var(--dr-gold-500)]; }
+.tpl-dusty-rose .dr-form-wrapper :deep(.tpl-btn) { @apply w-full rounded-full bg-gradient-to-r from-[#b98a35] to-[#c9a24b] text-[#443114] font-bold tracking-widest py-3.5 shadow-lg; }
+
+/* ================= COUNTDOWN BAWAAN ================= */
+.tpl-dusty-rose :deep(.tpl-count) { @apply flex justify-center gap-2.5 mt-6; }
+.tpl-dusty-rose :deep(.tpl-count-cell) {
+  @apply min-w-[72px] px-2 py-4 bg-white border border-[var(--dr-gold-500)]/40 rounded-2xl shadow-md flex flex-col items-center;
+}
+.tpl-dusty-rose :deep(.tpl-count-num) { @apply text-3xl font-bold text-[var(--dr-gold-600)]; font-family: var(--dr-serif); }
+.tpl-dusty-rose :deep(.tpl-count-label) { @apply text-[0.6rem] tracking-widest uppercase text-[var(--dr-muted)]; }
+
+/* ================= FOOTER ================= */
+.tpl-dusty-rose .dr-footer {
+  @apply mt-5 pt-16 pb-32 text-center text-[#f3e4e0] relative overflow-hidden;
+  background: linear-gradient(165deg, #5d3a41 0%, #7a4a52 55%, #8f5a62 100%);
+}
+.tpl-dusty-rose .dr-footer::before { content: ""; @apply absolute inset-0 opacity-55 pointer-events-none; background-image: var(--dr-kawung); }
+.tpl-dusty-rose .dr-footer .dr-container { @apply relative z-10; }
+.tpl-dusty-rose .dr-footer-quote { @apply text-base italic leading-relaxed max-w-[430px] mx-auto text-white/90; font-family: var(--dr-serif); }
+.tpl-dusty-rose .dr-footer-thanks { @apply mt-6 text-[0.62rem] tracking-[0.3em] uppercase text-[var(--dr-gold-300)]; }
+.tpl-dusty-rose .dr-footer-names { @apply mt-4 text-5xl leading-tight text-transparent bg-clip-text bg-gradient-to-r from-[var(--dr-gold-300)] via-white to-[var(--dr-gold-500)]; font-family: var(--dr-script); }
+.tpl-dusty-rose .dr-footer-credit { @apply text-[0.68rem] tracking-widest text-white/65; }
+
+/* ================= KEYFRAMES ================= */
+@keyframes slowZoom { from { transform: scale(1.06); } to { transform: scale(1.16); } }
+@keyframes coverIn { to { opacity: 1; transform: none; } }

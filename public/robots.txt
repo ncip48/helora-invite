@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /i/
+Disallow: /dashboard/
+Disallow: /preview/
+Disallow: /api/
+Disallow: /media/

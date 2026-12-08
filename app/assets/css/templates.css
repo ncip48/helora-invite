@@ -1,0 +1,140 @@
+/* Gaya renderer undangan. Warna & font datang dari CSS variable --tpl-* (divalidasi allowlist/hex di server dan registry).
+   Container query (@md:, @2xl:) dipakai agar tampilan mengikuti lebar kontainer, bukan layar — preview ponsel di desktop tetap akurat. */
+@layer components {
+  .tpl { @apply relative w-full overflow-hidden bg-[var(--tpl-bg)] text-[var(--tpl-text)] @container; font-family: var(--tpl-font-body); line-height: 1.7; }
+  .tpl-heading { font-family: var(--tpl-font-heading); }
+  .tpl-section { @apply mx-auto w-full max-w-3xl px-6 py-16 @md:px-10 @md:py-24; }
+  .tpl-eyebrow { @apply mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--tpl-accent)]; }
+  .tpl-title { @apply text-[2rem] leading-[1.15] text-[var(--tpl-primary)] @md:text-[2.5rem]; font-family: var(--tpl-font-heading); }
+  .tpl-muted { @apply text-[var(--tpl-muted)]; }
+  .tpl-card { @apply border border-[var(--tpl-primary)]/15 bg-[var(--tpl-surface)] p-6; }
+  .tpl-btn { @apply inline-flex items-center justify-center gap-2 border border-[var(--tpl-primary)] bg-[var(--tpl-primary)] px-6 py-3 text-sm font-semibold tracking-wide text-[var(--tpl-bg)] transition hover:opacity-90 active:translate-y-px; }
+  .tpl-btn-ghost { @apply inline-flex items-center justify-center gap-2 border border-[var(--tpl-primary)]/40 bg-transparent px-5 py-2.5 text-sm font-semibold text-[var(--tpl-primary)] transition hover:bg-[var(--tpl-primary)]/10; }
+  .tpl-btn-light { @apply inline-flex items-center justify-center gap-2 border border-white bg-white px-7 py-3.5 text-sm font-semibold tracking-wide text-[var(--tpl-primary)] transition hover:bg-white/90 active:translate-y-px; }
+  .tpl :focus-visible { outline: 3px solid var(--tpl-accent); outline-offset: 3px; }
+
+  /* Cover */
+  .tpl-cover { @apply relative isolate flex min-h-[36rem] items-center justify-center overflow-hidden px-6 py-20 text-center text-white @md:min-h-[44rem]; }
+  .tpl-cover-full { min-height: 100svh; }
+  .tpl-cover-img { @apply absolute inset-0 -z-20 size-full object-cover; }
+  .tpl-cover-shade { @apply absolute inset-0 -z-10 bg-[var(--tpl-primary)]/60; }
+  .tpl-cover-center { @apply text-center; }
+  .tpl-cover-left { @apply items-end justify-start text-left; }
+  .tpl-cover-left .tpl-cover-content { @apply mb-6; }
+  .tpl-cover-framed { @apply text-center; }
+  .tpl-cover-framed::after { content: ""; @apply pointer-events-none absolute inset-5 z-[1] border border-white/65 @md:inset-8; }
+  .tpl-classic .tpl-cover-framed::after { @apply rounded-[2rem]; }
+  .tpl-cover-names { @apply text-[3.25rem] leading-[1.02] @md:text-[5rem]; font-family: var(--tpl-font-heading); }
+
+  /* Blok (latar + ornamen) */
+  /* color dihitung ulang di tiap blok agar --tpl-text hasil tone terang ikut berlaku pada teks turunan */
+  .tpl-block { @apply relative isolate overflow-hidden text-[var(--tpl-text)]; }
+  .tpl-block > .tpl-section { @apply relative z-[1]; }
+  .tpl-tone-light { --tpl-text: #ffffff; --tpl-primary: #ffffff; --tpl-muted: rgb(255 255 255 / 0.8); --tpl-surface: rgb(255 255 255 / 0.12); }
+  .tpl-tone-light .tpl-btn { @apply border-white bg-white text-[#1a2433]; }
+  .tpl-orn-layer { @apply pointer-events-none absolute inset-0 z-0 overflow-hidden; }
+  .tpl-cover .tpl-orn-layer { @apply z-[1]; }
+  .tpl-orn { @apply absolute; }
+  .tpl-orn-flip { transform: scale(var(--fx, 1), var(--fy, 1)); }
+  .tpl-orn-sm { width: clamp(4.5rem, 24cqw, 9rem); }
+  .tpl-orn-md { width: clamp(7rem, 38cqw, 14rem); }
+  .tpl-orn-lg { width: clamp(10rem, 56cqw, 22rem); }
+  .tpl-orn-wide.tpl-orn-sm { width: 55cqw; }
+  .tpl-orn-wide.tpl-orn-md { width: 80cqw; }
+  .tpl-orn-wide.tpl-orn-lg { width: 100cqw; }
+  .tpl-slot-top-left { top: 0; left: 0; }
+  .tpl-slot-top-center { top: 0; left: 50%; translate: -50% 0; }
+  .tpl-slot-top-right { top: 0; right: 0; }
+  .tpl-slot-left-middle { top: 50%; left: 0; translate: 0 -50%; }
+  .tpl-slot-right-middle { top: 50%; right: 0; translate: 0 -50%; }
+  .tpl-slot-bottom-left { bottom: 0; left: 0; }
+  .tpl-slot-bottom-center { bottom: 0; left: 50%; translate: -50% 0; }
+  .tpl-slot-bottom-right { bottom: 0; right: 0; }
+  .tpl-anim-sway { transform-origin: 50% 0; animation: tpl-sway 7s ease-in-out infinite; }
+  .tpl-anim-float { animation: tpl-float 6s ease-in-out infinite; }
+  .tpl-anim-fade { animation: tpl-fade 5s ease-in-out infinite; }
+
+  /* Hitung mundur */
+  .tpl-count { @apply mt-8 grid grid-cols-4 gap-2 @md:gap-4; }
+  .tpl-count-cell { @apply border border-[var(--tpl-primary)]/15 bg-[var(--tpl-surface)] px-1 py-4; }
+  .tpl-count-num { @apply block text-3xl font-semibold tabular-nums text-[var(--tpl-primary)] @md:text-4xl; font-family: var(--tpl-font-heading); }
+  .tpl-count-label { @apply text-[11px] uppercase tracking-[0.18em] text-[var(--tpl-muted)]; }
+
+  .tpl-count-inline { @apply mt-8 flex flex-wrap items-start gap-x-3 gap-y-2 text-[var(--tpl-primary)] @md:gap-x-5; }
+  .tpl-classic .tpl-count-inline { @apply justify-center; }
+  .tpl-count-inline span { @apply flex flex-col items-center; }
+  .tpl-count-inline b { @apply text-4xl font-semibold tabular-nums @md:text-6xl; font-family: var(--tpl-font-heading); }
+  .tpl-count-inline small { @apply text-[11px] uppercase tracking-[0.18em] text-[var(--tpl-muted)]; }
+  .tpl-count-inline .tpl-count-sep { @apply pt-1 text-3xl text-[var(--tpl-accent)] @md:text-5xl; }
+
+  /* Mempelai */
+  .tpl-partner-photo { @apply mx-auto grid size-40 place-items-center overflow-hidden bg-[var(--tpl-surface)] text-5xl text-[var(--tpl-accent)] @md:size-52; font-family: var(--tpl-font-heading); }
+  .tpl-partner-photo img { @apply size-full object-cover; }
+
+  /* Galeri (grid | masonry | carousel) */
+  .tpl-gallery-grid { @apply mt-10 grid grid-cols-2 gap-2 @md:grid-cols-3 @md:gap-3; }
+  .tpl-gallery-grid button { @apply block aspect-[4/5] w-full overflow-hidden bg-[var(--tpl-surface)]; }
+  .tpl-gallery-grid img { @apply size-full object-cover transition duration-500 hover:scale-105; }
+  .tpl-gallery-masonry { @apply mt-10 columns-2 gap-2 @md:columns-3 @md:gap-3; }
+  .tpl-gallery-masonry button { @apply mb-2 block w-full break-inside-avoid overflow-hidden bg-[var(--tpl-surface)] @md:mb-3; }
+  .tpl-gallery-masonry img { @apply h-auto w-full transition duration-500 hover:scale-105; }
+  .tpl-gallery-carousel { @apply -mx-6 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-3 @md:-mx-10 @md:px-10; scrollbar-width: thin; }
+  .tpl-gallery-carousel button { @apply aspect-[4/5] w-[76%] shrink-0 snap-center overflow-hidden bg-[var(--tpl-surface)] @md:w-[44%]; }
+  .tpl-gallery-carousel img { @apply size-full object-cover; }
+  .tpl-classic .tpl-gallery-grid button, .tpl-classic .tpl-gallery-masonry button, .tpl-classic .tpl-gallery-carousel button { @apply rounded-2xl; }
+  .tpl-lightbox { @apply m-auto max-h-[92vh] max-w-[min(92vw,56rem)] border-0 bg-transparent p-0 backdrop:bg-black/85; }
+
+  /* Timeline */
+  .tpl-tl { @apply relative mt-10 grid gap-9 border-l border-[var(--tpl-accent)]/50 pl-7 text-left; }
+  .tpl-tl-item { @apply relative; }
+  .tpl-tl-item::before { content: ""; @apply absolute -left-[2.2rem] top-2 size-3 rounded-full bg-[var(--tpl-accent)] ring-4 ring-[var(--tpl-bg)]; }
+  .tpl-story-img { @apply mb-4 aspect-[16/10] w-full object-cover; }
+  .tpl-classic .tpl-story-img { @apply rounded-2xl; }
+  .tpl-quote { font-family: var(--tpl-font-heading); color: var(--tpl-primary); }
+
+  /* Form RSVP & ucapan */
+  .tpl-form { @apply mt-8 grid gap-4 text-left; }
+  .tpl-label { @apply mb-1.5 block text-sm font-semibold text-[var(--tpl-primary)]; }
+  .tpl-input { @apply w-full border border-[var(--tpl-primary)]/25 bg-[var(--tpl-surface)] px-4 py-3 text-[var(--tpl-text)] transition placeholder:text-[var(--tpl-muted)]/70 hover:border-[var(--tpl-primary)]/50 focus:border-[var(--tpl-accent)] focus:outline-none focus:ring-4 focus:ring-[var(--tpl-accent)]/20 aria-[invalid=true]:border-red-600; }
+  .tpl-choice { @apply flex cursor-pointer items-center gap-3 border border-[var(--tpl-primary)]/25 bg-[var(--tpl-surface)] px-4 py-3 text-sm font-semibold transition hover:border-[var(--tpl-primary)]/60 has-[:checked]:border-[var(--tpl-primary)] has-[:checked]:bg-[var(--tpl-primary)] has-[:checked]:text-[var(--tpl-bg)]; }
+  .tpl-choice input { @apply size-4 accent-[var(--tpl-accent)]; }
+  .tpl-error { @apply text-sm font-medium text-red-700; }
+  .tpl-notice { @apply border border-[var(--tpl-accent)]/40 bg-[var(--tpl-accent)]/10 px-4 py-3 text-sm; }
+  .tpl-wish { @apply border-b border-[var(--tpl-primary)]/15 py-5 text-left last:border-b-0; }
+  .tpl-hp { @apply absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0; }
+
+  .tpl-share { @apply mt-8 flex flex-wrap items-center gap-3; }
+  .tpl-classic .tpl-share { @apply justify-center; }
+
+  /* Tombol musik */
+  .tpl-fab-wrap { @apply pointer-events-none sticky bottom-0 z-20 h-0; }
+  .tpl-fab { @apply pointer-events-auto absolute bottom-4 right-4 grid size-12 place-items-center rounded-full border-0 bg-[var(--tpl-primary)] text-lg text-[var(--tpl-bg)] shadow-lg transition hover:scale-105; }
+
+  /* Varian: Classic Elegant — terpusat, melengkung, ornamen */
+  .tpl-classic .tpl-section { @apply text-center; }
+  .tpl-classic .tpl-card { @apply rounded-[1.75rem]; }
+  .tpl-classic .tpl-btn, .tpl-classic .tpl-btn-ghost, .tpl-classic .tpl-btn-light { @apply rounded-full; }
+  .tpl-classic .tpl-input, .tpl-classic .tpl-choice, .tpl-classic .tpl-notice { @apply rounded-2xl; }
+  .tpl-classic .tpl-eyebrow { @apply font-medium tracking-[0.34em]; }
+  .tpl-classic .tpl-title { @apply font-medium italic; }
+  .tpl-classic .tpl-partner-photo { @apply rounded-full ring-4 ring-[var(--tpl-accent)]/40 ring-offset-4 ring-offset-[var(--tpl-bg)]; }
+  .tpl-classic .tpl-count-cell { @apply rounded-2xl; }
+  .tpl-ornament { @apply mx-auto my-6 flex items-center justify-center gap-3 text-[var(--tpl-accent)]; }
+  .tpl-ornament::before, .tpl-ornament::after { content: ""; @apply h-px w-16 bg-[var(--tpl-accent)]/60; }
+
+  /* Varian: Modern Minimalist — rata kiri, siku, garis tipis */
+  .tpl-modern .tpl-section { @apply text-left; }
+  .tpl-modern .tpl-card { @apply border-0 border-t-2 border-[var(--tpl-primary)] bg-[var(--tpl-surface)]; }
+  .tpl-modern .tpl-eyebrow { @apply flex items-center gap-3; }
+  .tpl-modern .tpl-eyebrow::before { content: ""; @apply h-0.5 w-8 bg-[var(--tpl-accent)]; }
+  .tpl-modern .tpl-title { @apply font-extrabold tracking-tight; }
+  .tpl-modern .tpl-cover-names { @apply font-extrabold tracking-tighter; }
+  .tpl-modern .tpl-partner-photo { @apply mx-0 aspect-square h-auto w-full max-w-[18rem] text-6xl; }
+  .tpl-modern .tpl-count-cell { @apply text-left px-4; }
+  .tpl-modern .tpl-fab { @apply rounded-none; }
+}
+
+@keyframes tpl-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes tpl-float { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
+@keyframes tpl-fade { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tpl-anim-sway, .tpl-anim-float, .tpl-anim-fade { animation: none !important; } }

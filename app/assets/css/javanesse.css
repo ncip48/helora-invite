@@ -1,0 +1,217 @@
+@layer components {
+  /* ========== BASE & PALET WARNA ========== */
+  .tpl-javanese {
+    --jv-gold: #d4af37;
+    --jv-gold-light: #f5d77b;
+    --jv-gold-dark: #a67c00;
+    --jv-black: #0d0d0d;
+    --jv-dark-surface: #1a1a1a;
+    
+    @apply relative w-full overflow-hidden text-[var(--tpl-text)] @container;
+    font-family: var(--tpl-font-body);
+    background-color: var(--jv-black);
+    line-height: 1.7;
+  }
+
+  /* Pattern Background Damask Halus */
+  .tpl-javanese .jv-bg-pattern {
+    @apply pointer-events-none absolute inset-0 z-0 opacity-10;
+    background-image: radial-gradient(circle at 50% 50%, var(--jv-gold) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  /* ========== ORNAMEN BINGKAI SUDUT (GEBER) ========== */
+  .tpl-javanese .jv-corner {
+    @apply pointer-events-none absolute z-10 w-24 text-[var(--jv-gold)] @md:w-32;
+  }
+  .tpl-javanese .jv-corner--tl { @apply left-0 top-0; }
+  .tpl-javanese .jv-corner--tr { @apply right-0 top-0 -scale-x-100; }
+  .tpl-javanese .jv-corner svg { @apply h-auto w-full drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]; }
+
+  /* ========== COVER ========== */
+  .tpl-javanese .jv-cover {
+    @apply relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 py-20 text-center text-white;
+  }
+  .tpl-javanese .jv-cover-img {
+    @apply absolute inset-0 -z-20 size-full object-cover opacity-30;
+    filter: grayscale(100%) sepia(20%) contrast(1.2);
+  }
+  .tpl-javanese .jv-cover-shade {
+    @apply absolute inset-0 -z-10;
+    background: radial-gradient(circle at center, transparent 0%, var(--jv-black) 90%);
+  }
+
+  /* Ornamen Atas & Bawah Cover */
+  .tpl-javanese .jv-top-ornament {
+    @apply absolute left-1/2 top-0 w-full max-w-lg -translate-x-1/2 text-[var(--jv-gold)] opacity-90;
+  }
+  .tpl-javanese .jv-bottom-ornament {
+    @apply absolute bottom-0 left-1/2 w-full max-w-lg -translate-x-1/2 text-[var(--jv-gold)] opacity-90;
+  }
+
+  .tpl-javanese .jv-cover-inner {
+    @apply relative z-10 flex w-full max-w-md flex-col items-center;
+  }
+  .tpl-javanese .jv-cover-eyebrow {
+    @apply mb-6 text-sm font-bold uppercase tracking-[0.3em] text-[var(--jv-gold-light)];
+  }
+
+  /* Nama & Gunungan */
+  .tpl-javanese .jv-cover-names-wrapper {
+    @apply flex w-full items-center justify-between gap-2;
+  }
+  .tpl-javanese .jv-cover-name {
+    @apply flex-1 text-4xl italic leading-tight text-[var(--jv-gold-light)] @md:text-5xl;
+    font-family: var(--tpl-font-heading);
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+  }
+  .tpl-javanese .jv-gunungan {
+    @apply w-24 shrink-0 drop-shadow-[0_0_15px_rgba(212,175,55,0.5)] @md:w-32;
+  }
+
+  /* Pita Tanggal (Ribbon) */
+  .tpl-javanese .jv-ribbon-wrapper {
+    @apply relative mt-8 flex w-full justify-center;
+  }
+  .tpl-javanese .jv-ribbon {
+    @apply relative bg-[var(--jv-gold)] px-10 py-2 shadow-lg;
+    clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+  }
+  .tpl-javanese .jv-ribbon-text {
+    @apply text-sm font-bold uppercase tracking-widest text-[var(--jv-black)];
+  }
+
+  /* Tamu & Tombol */
+  .tpl-javanese .jv-cover-guest {
+    @apply mt-12 text-sm text-white/80;
+  }
+  .tpl-javanese .jv-cover-guest-label {
+    @apply mb-1 block text-xs text-[var(--jv-gold)];
+  }
+  .tpl-javanese .jv-cover-guest strong {
+    @apply text-lg text-white;
+  }
+
+  .tpl-javanese .jv-btn {
+    @apply mt-10 inline-flex items-center justify-center border-2 border-[var(--jv-gold)] bg-transparent px-8 py-3 text-sm font-bold uppercase tracking-widest text-[var(--jv-gold)] transition duration-300;
+  }
+  .tpl-javanese .jv-btn:hover {
+    @apply bg-[var(--jv-gold)] text-[var(--jv-black)];
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  }
+
+  /* ========== SECTION & TIPOGRAFI ========== */
+  .tpl-javanese .jv-section {
+    @apply relative z-10 mx-auto w-full max-w-3xl px-6 py-16 text-center @md:px-10 @md:py-24;
+  }
+  .tpl-javanese .jv-eyebrow {
+    @apply mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--jv-gold)];
+  }
+  .tpl-javanese .jv-title {
+    @apply text-3xl uppercase tracking-wide text-white @md:text-4xl;
+    font-family: var(--tpl-font-heading);
+  }
+  .tpl-javanese .jv-muted { @apply text-white/70; }
+  .tpl-javanese .jv-intro { @apply mx-auto mt-6 max-w-xl leading-relaxed; }
+
+  /* ========== MEMPELAI ========== */
+  .tpl-javanese .jv-couple-grid {
+    @apply mt-12 flex flex-col items-center justify-center gap-6 @md:flex-row;
+  }
+  .tpl-javanese .jv-partner :deep(.tpl-partner-photo) {
+    @apply rounded-full border-4 border-[var(--jv-gold)]/50 shadow-[0_0_20px_rgba(212,175,55,0.2)];
+  }
+  .tpl-javanese .jv-partner :deep(h3) {
+    @apply text-[var(--jv-gold-light)];
+  }
+  .tpl-javanese .jv-amp {
+    @apply text-4xl italic text-[var(--jv-gold)];
+    font-family: var(--tpl-font-heading);
+  }
+  .tpl-javanese .jv-quote {
+    @apply mx-auto mt-14 max-w-xl text-lg italic text-[var(--jv-gold-light)];
+    font-family: var(--tpl-font-heading);
+  }
+
+  /* ========== ACARA (AKAD & RESEPSI) ========== */
+  .tpl-javanese .jv-events {
+    @apply relative z-10 mx-auto max-w-4xl px-6 py-12;
+  }
+  .tpl-javanese .jv-events :deep(.grid) {
+    @apply @md:grid-cols-2 gap-8;
+  }
+  .tpl-javanese .jv-events :deep(.tpl-card) {
+    @apply rounded-none border border-[var(--jv-gold)]/30 bg-[var(--jv-dark-surface)] p-8 text-center shadow-xl;
+  }
+  .tpl-javanese .jv-events :deep(h3) {
+    @apply mb-6 inline-block bg-[var(--jv-gold)] px-6 py-2 text-sm font-bold uppercase tracking-widest text-[var(--jv-black)];
+    clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+  }
+  .tpl-javanese .jv-events :deep(p) {
+    @apply text-white/80;
+  }
+
+  /* ========== DIVIDER & ORNAMEN ========== */
+  .tpl-javanese .jv-divider {
+    @apply relative mx-auto my-8 flex h-8 w-full max-w-sm items-center justify-center;
+  }
+  .tpl-javanese .jv-divider::before,
+  .tpl-javanese .jv-divider::after {
+    content: "";
+    @apply h-px flex-1 bg-gradient-to-r from-transparent via-[var(--jv-gold)] to-transparent;
+  }
+
+  /* ========== COUNTDOWN ========== */
+  .tpl-javanese .jv-countdown :deep(.tpl-count-cell) {
+    @apply rounded-none border border-[var(--jv-gold)]/40 bg-[var(--jv-dark-surface)] shadow-lg;
+  }
+  .tpl-javanese .jv-countdown :deep(.tpl-count-num) {
+    @apply text-[var(--jv-gold-light)];
+  }
+  .tpl-javanese .jv-countdown :deep(.tpl-count-label) {
+    @apply text-white/60;
+  }
+
+  /* ========== FORM / RSVP / WISHES ========== */
+  .tpl-javanese :deep(.tpl-input),
+  .tpl-javanese :deep(.tpl-choice) {
+    @apply rounded-none border-[var(--jv-gold)]/40 bg-[var(--jv-dark-surface)] text-white;
+  }
+  .tpl-javanese :deep(.tpl-input:focus) {
+    @apply border-[var(--jv-gold)] ring-1 ring-[var(--jv-gold)]/50;
+  }
+  .tpl-javanese :deep(.tpl-choice:has(:checked)) {
+    @apply border-[var(--jv-gold)] bg-[var(--jv-gold)] text-[var(--jv-black)];
+  }
+  .tpl-javanese :deep(.tpl-wish) {
+    @apply border-[var(--jv-gold)]/20;
+  }
+
+  /* ========== GALLERY & TIMELINE ========== */
+  .tpl-javanese :deep(.tpl-gallery button),
+  .tpl-javanese :deep(.tpl-timeline-item img) {
+    @apply rounded-none border-2 border-[var(--jv-gold)]/20 shadow-lg;
+  }
+
+  /* ========== FOOTER ========== */
+  .tpl-javanese .jv-footer { @apply pb-32; }
+  .tpl-javanese .jv-footer-text { @apply mx-auto max-w-md; }
+  .tpl-javanese .jv-footer-names {
+    @apply mt-8 text-3xl italic text-[var(--jv-gold-light)];
+    font-family: var(--tpl-font-heading);
+  }
+  .tpl-javanese .jv-footer-ornament {
+    @apply absolute bottom-0 left-1/2 w-full -translate-x-1/2 text-[var(--jv-gold)];
+  }
+
+  /* ========== MUSIC FAB ========== */
+  .tpl-javanese :deep(.tpl-fab) {
+    @apply rounded-full border border-[var(--jv-gold)] bg-[var(--jv-black)] text-[var(--jv-gold)] shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:bg-[var(--jv-dark-surface)];
+  }
+
+  /* ========== FOCUS ========== */
+  .tpl-javanese :focus-visible {
+    outline: 2px solid var(--jv-gold);
+    outline-offset: 4px;
+  }
+}

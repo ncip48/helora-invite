@@ -1,0 +1,98 @@
+  /* =========================================================
+     Varian: Royal Islamic (Berdasarkan referensi HTML)
+     Warna: Hijau Sage (#2A3C24) & Emas (#C6A969) & Krem (#F9F7F2)
+     ========================================================= */
+  
+  /* Base Font & Ornamen */
+  .tpl-royal { 
+    @apply bg-[var(--tpl-bg)] text-[var(--tpl-text)]; 
+  }
+  
+  .tpl-royal .tpl-cover-pattern {
+    @apply absolute inset-0 opacity-10 pointer-events-none;
+    background-image: url('https://www.transparenttextures.com/patterns/arabesque.png');
+    background-size: 300px;
+  }
+
+  /* Cover & Teks Emas Shimmer */
+  .tpl-royal .tpl-cover { 
+    @apply bg-[var(--tpl-primary)] text-white; 
+  }
+  .tpl-royal .tpl-cover-img {
+    @apply mix-blend-overlay opacity-30 brightness-50;
+  }
+  .tpl-royal .tpl-cover-shade {
+    background: radial-gradient(circle at center, transparent 0%, var(--tpl-primary) 100%);
+    @apply bg-none;
+  }
+  
+  .tpl-royal .tpl-cover-names { 
+    @apply flex flex-col items-center justify-center text-[3rem] leading-tight @md:flex-row @md:text-[4.5rem]; 
+    font-family: var(--tpl-font-heading);
+    
+    /* Efek Emas Shimmer */
+    background: linear-gradient(to right, #8A7138 20%, var(--tpl-accent) 40%, #F9F7F2 60%, var(--tpl-accent) 80%, #8A7138 100%);
+    background-size: 200% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gold-shimmer 4s linear infinite;
+  }
+  .tpl-royal .tpl-cover-names .ampersand {
+    @apply text-3xl @md:text-5xl @md:mx-4 text-[var(--tpl-accent)];
+    font-family: var(--tpl-font-body);
+    -webkit-text-fill-color: var(--tpl-accent); /* Biar '&' tidak kena shimmer */
+  }
+
+  @keyframes gold-shimmer {
+    to { background-position: 200% center; }
+  }
+
+  /* Section & Kartu (Akad/Resepsi) */
+  .tpl-royal .tpl-section { @apply text-center; }
+  .tpl-royal .tpl-title { @apply font-normal italic; }
+  .tpl-royal .tpl-eyebrow { @apply tracking-[0.3em] font-bold; }
+  
+  .tpl-royal .tpl-card { 
+    @apply border border-[var(--tpl-accent)]/30 bg-[var(--tpl-surface)] shadow-lg;
+    /* Lengkungan kubah masjid (rounded-t-full rounded-b-3xl) */
+    border-radius: 999px 999px 2rem 2rem;
+  }
+
+  /* Foto Mempelai (Masking Kubah) */
+  .tpl-royal .tpl-partner-photo { 
+    @apply bg-[var(--tpl-surface)] ring-2 ring-[var(--tpl-accent)]/50;
+    /* Efek Arch (Kubah) */
+    border-radius: 999px 999px 0 0;
+    aspect-ratio: 3/4;
+    padding: 6px;
+    margin: 0 auto;
+  }
+  .tpl-royal .tpl-partner-photo img {
+    @apply size-full object-cover;
+    border-radius: 999px 999px 0 0;
+  }
+
+  /* Tombol */
+  .tpl-royal .tpl-btn, .tpl-royal .tpl-btn-light { 
+    @apply rounded-full border-[var(--tpl-accent)] bg-[var(--tpl-accent)] text-[var(--tpl-primary)] hover:brightness-110; 
+  }
+
+  /* Countdown */
+  .tpl-royal .tpl-count { @apply bg-[var(--tpl-primary)]/5 rounded-2xl p-6 border border-[var(--tpl-accent)]/20; }
+  .tpl-royal .tpl-count-cell { @apply border-0 bg-transparent; }
+  .tpl-royal .tpl-count-num { @apply text-[var(--tpl-accent)]; }
+
+  /* Form (RSVP, Gifts, Wishes) */
+  .tpl-royal .tpl-input, .tpl-royal .tpl-choice {
+    @apply rounded-lg border-[var(--tpl-accent)]/30 bg-[var(--tpl-surface)] focus:ring-[var(--tpl-accent)];
+  }
+  .tpl-royal .tpl-choice:has(:checked) {
+    @apply bg-[var(--tpl-accent)] text-[var(--tpl-primary)];
+  }
+
+  /* Font Arab Kustom (jika ada di registry, pastikan font 'Amiri' di-load) */
+  .tpl-royal .font-arab {
+    font-family: 'Amiri', serif;
+  }

@@ -1,0 +1,465 @@
+// Helora Invite — skema database (PostgreSQL). Penjelasan relasi: ARCHITECTURE.md §3.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum InvitationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+enum InvitationAccessLevel {
+  OWNER
+  EDITOR
+  GUEST_MANAGER
+  VIEWER
+}
+enum PermissionEffect {
+  ALLOW
+  DENY
+}
+enum TemplateStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+enum PartnerSide {
+  GROOM
+  BRIDE
+}
+enum AttendanceStatus {
+  ATTENDING
+  NOT_ATTENDING
+  MAYBE
+}
+enum DeliveryStatus {
+  NOT_SENT
+  SENT
+  OPENED
+}
+
+// ---------------------------------------------------------------- Identity & RBAC
+
+model User {
+  id              String    @id @default(cuid())
+  name            String
+  email           String    @unique
+  passwordHash    String
+  avatar          String?
+  emailVerifiedAt DateTime?
+  disabledAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  sessions        Session[]
+  roles           UserRole[]       @relation("UserRoles")
+  assignedRoles   UserRole[]       @relation("UserRoleAssigner")
+  permissions     UserPermission[] @relation("UserPermissions")
+  resetTokens     PasswordResetToken[]
+  ownedInvitations Invitation[]    @relation("InvitationOwner")
+  memberships     InvitationMember[]
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  /// SHA-256 dari token cookie. Token mentah tidak pernah disimpan.
+  tokenHash    String   @unique
+  /// Role aktif, divalidasi ulang terhadap UserRole di setiap request.
+  activeRoleId String?
+  userAgent    String?
+  ipAddress    String?
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  lastUsedAt   DateTime @default(now())
+
+  user       User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activeRole Role? @relation(fields: [activeRoleId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  /// Role sistem tidak boleh dihapus / diubah slug-nya.
+  isSystem    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       UserRole[]
+  permissions RolePermission[]
+  sessions    Session[]
+}
+
+model Permission {
+  id          String   @id @default(cuid())
+  name        String
+  /// "<module>.<action>", mis. "invitation.publish"
+  slug        String   @unique
+  description String?
+  module      String
+  action      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  roles       RolePermission[]
+  users       UserPermission[]
+
+  @@index([module])
+}
+
+model UserRole {
+  userId     String
+  roleId     String
+  assignedAt DateTime @default(now())
+  assignedBy String?
+
+  user     User  @relation("UserRoles", fields: [userId], references: [id], onDelete: Cascade)
+  role     Role  @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  assigner User? @relation("UserRoleAssigner", fields: [assignedBy], references: [id], onDelete: SetNull)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+/// Override langsung per user. DENY selalu mengalahkan ALLOW.
+model UserPermission {
+  userId       String
+  permissionId String
+  effect       PermissionEffect
+  assignedBy   String?
+  createdAt    DateTime @default(now())
+
+  user       User       @relation("UserPermissions", fields: [userId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([userId, permissionId])
+}
+
+// ---------------------------------------------------------------- Templates
+
+model TemplateCategory {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  templates Template[]
+}
+
+model Template {
+  id          String         @id @default(cuid())
+  /// Kunci registry kode (mis. "classic-elegant"). Admin tidak bisa memasukkan kode arbitrer.
+  key         String         @unique
+  /// Kunci renderer di registry kode (mis. "classic-elegant"). Beberapa template boleh memakai renderer yang sama dengan config berbeda.
+  renderer    String         @default("classic-elegant")
+  name        String
+  slug        String         @unique
+  description String?
+  /// Kunci objek storage (bukan URL).
+  thumbnail   String?
+  categoryId  String?
+  /// Konfigurasi desain (warna, font, opsi section). Divalidasi Zod terhadap default registry.
+  config      Json           @default("{}")
+  status      TemplateStatus @default(DRAFT)
+  isActive    Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  category    TemplateCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  invitations Invitation[]
+
+  @@index([categoryId])
+  @@index([status, isActive])
+}
+
+// ---------------------------------------------------------------- Invitation aggregate
+
+model Invitation {
+  id          String           @id @default(cuid())
+  title       String
+  slug        String           @unique
+  ownerId     String
+  templateId  String
+  status      InvitationStatus @default(DRAFT)
+  publishedAt DateTime?
+  /// Salinan konten saat publish. Halaman publik membaca snapshot ini,
+  /// sehingga edit draft tidak langsung mengubah undangan yang sudah tayang.
+  publishedSnapshot Json?
+  /// Override tema per undangan (warna aksen, dsb.).
+  themeConfig Json             @default("{}")
+  deletedAt   DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  owner    User     @relation("InvitationOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  template Template @relation(fields: [templateId], references: [id], onDelete: Restrict)
+
+  members  InvitationMember[]
+  couple   Couple?
+  events   WeddingEvent[]
+  images   GalleryImage[]
+  stories  LoveStory[]
+  gifts    WeddingGift[]
+  music    Music?
+  guests   Guest[]
+  rsvps    Rsvp[]
+  wishes   Wish[]
+
+  @@index([ownerId, status])
+  @@index([status, publishedAt])
+}
+
+/// Akses level-undangan, terpisah dari RBAC level-sistem.
+model InvitationMember {
+  invitationId String
+  userId       String
+  accessLevel  InvitationAccessLevel
+  createdAt    DateTime @default(now())
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([invitationId, userId])
+  @@index([userId])
+}
+
+model Couple {
+  id           String   @id @default(cuid())
+  invitationId String   @unique
+  introduction String?
+  quote        String?
+  coverImageId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  partners   Partner[]
+}
+
+model Partner {
+  id          String      @id @default(cuid())
+  coupleId    String
+  side        PartnerSide
+  fullName    String
+  nickname    String?
+  photoKey    String?
+  fatherName  String?
+  motherName  String?
+  childOrder  Int?
+  instagram   String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  couple Couple @relation(fields: [coupleId], references: [id], onDelete: Cascade)
+
+  @@unique([coupleId, side])
+}
+
+model WeddingEvent {
+  id           String    @id @default(cuid())
+  invitationId String
+  name         String
+  /// Tanggal acara disimpan sebagai instant UTC + IANA timezone (mis. "Asia/Jakarta").
+  startsAt     DateTime
+  endsAt       DateTime?
+  timezone     String    @default("Asia/Jakarta")
+  venueName    String
+  address      String
+  mapsUrl      String?
+  latitude     Decimal?  @db.Decimal(9, 6)
+  longitude    Decimal?  @db.Decimal(9, 6)
+  description  String?
+  sortOrder    Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId, sortOrder])
+}
+
+model GalleryImage {
+  id           String   @id @default(cuid())
+  invitationId String
+  /// Kunci objek di storage S3-compatible. File tidak pernah disimpan di database.
+  storageKey   String   @unique
+  url          String
+  mimeType     String
+  sizeBytes    Int
+  width        Int?
+  height       Int?
+  altText      String?
+  sortOrder    Int      @default(0)
+  isCover      Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId, sortOrder])
+}
+
+model LoveStory {
+  id           String    @id @default(cuid())
+  invitationId String
+  title        String
+  description  String
+  occurredOn   DateTime? @db.Date
+  /// Kunci objek storage untuk foto cerita (null jika tanpa foto).
+  imageKey     String?
+  sortOrder    Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId, sortOrder])
+}
+
+model WeddingGift {
+  id            String   @id @default(cuid())
+  invitationId  String
+  /// "BANK" | "EWALLET" | "ADDRESS" — divalidasi di Zod.
+  type          String
+  provider      String?
+  accountNumber String?
+  accountHolder String?
+  description   String?
+  address       String?
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId, sortOrder])
+}
+
+model Music {
+  id           String   @id @default(cuid())
+  invitationId String   @unique
+  enabled      Boolean  @default(false)
+  title        String?
+  artist       String?
+  audioUrl     String?
+  autoplay     Boolean  @default(true)
+  loop         Boolean  @default(true)
+  updatedAt    DateTime @updatedAt
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+}
+
+model Guest {
+  id             String         @id @default(cuid())
+  invitationId   String
+  name           String
+  groupName      String?
+  category       String?
+  /// Token acak untuk URL personal (?to=<token>) — bukan ID yang bisa ditebak.
+  token          String         @unique
+  deliveryStatus DeliveryStatus @default(NOT_SENT)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  rsvp       Rsvp?
+
+  @@index([invitationId])
+}
+
+model Rsvp {
+  id           String           @id @default(cuid())
+  invitationId String
+  guestId      String?          @unique
+  name         String
+  status       AttendanceStatus
+  guestCount   Int              @default(1)
+  createdAt    DateTime         @default(now())
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  guest      Guest?     @relation(fields: [guestId], references: [id], onDelete: SetNull)
+
+  @@index([invitationId, status])
+}
+
+model Wish {
+  id           String   @id @default(cuid())
+  invitationId String
+  name         String
+  message      String
+  isHidden     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId, createdAt])
+}
+
+// ---------------------------------------------------------------- Ornamen kustom (admin)
+
+enum OrnamentKind {
+  SVG
+  IMAGE
+}
+
+/// Pustaka ornamen kustom. Ornamen bawaan tetap di kode (shared/ornaments/library.ts).
+/// SVG tidak pernah disimpan sebagai markup: server mengubahnya menjadi pohon node ber-allowlist (kolom `nodes`).
+model Ornament {
+  id          String       @id @default(cuid())
+  /// Pengenal yang dirujuk config template. Unik dan tidak boleh sama dengan ornamen bawaan.
+  key         String       @unique
+  name        String
+  /// floral | leaf | frame | divider | motif
+  category    String       @default("motif")
+  kind        OrnamentKind
+  /// SVG: ikut warna penempatan (currentColor). IMAGE: selalu false.
+  recolorable Boolean      @default(true)
+  viewBox     String?
+  nodes       Json?
+  /// Kunci objek storage untuk kind IMAGE.
+  imageKey    String?
+  width       Int?
+  height      Int?
+  /// Nonaktif = tidak muncul di picker; desain yang sudah memakainya tetap tampil.
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([isActive])
+}

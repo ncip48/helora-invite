@@ -1,0 +1,38 @@
+<script setup lang="ts">
+import type { TemplateConfig } from '#shared/templates/registry'
+import type { InvitationRenderData } from '#shared/types/render'
+import ClassicElegant from './templates/ClassicElegant.vue'
+import ModernMinimalist from './templates/ModernMinimalist.vue'
+import Javanese from './templates/Javanese.vue'
+import RoyalIslamic from './templates/RoyalIslamic.vue'
+import DustyRose from './templates/DustyRose.vue'
+
+/** Pemetaan renderer registry → komponen. Kunci tak dikenal jatuh ke Classic Elegant. */
+const COMPONENTS = {
+  'classic-elegant': ClassicElegant,
+  'modern-minimalist': ModernMinimalist,
+  javanese: Javanese,
+  'royal-islamic': RoyalIslamic,
+  'dusty-rose': DustyRose,
+} as const
+
+const props = defineProps<{
+  data: InvitationRenderData
+  config: TemplateConfig
+  preview?: boolean
+  fullscreen?: boolean
+  renderer: string
+}>()
+
+const component = computed(
+  () => COMPONENTS[props.renderer as keyof typeof COMPONENTS] ?? ClassicElegant,
+)
+</script>
+
+<template>
+  <component :is="component" :data="data" :config="config" :preview="preview" :fullscreen="fullscreen">
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </component>
+</template>

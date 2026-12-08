@@ -30,7 +30,7 @@ export async function buildRenderPayload(invitationId: string, guest: { name: st
   const first = (p: { nickname: string | null; fullName: string }) => p.nickname || p.fullName.split(' ')[0] || ''
   return {
     renderer: inv.template.renderer,
-    config: hydrateConfig(resolveConfig(inv.template.renderer, inv.template.config)),
+    config: await hydrateConfig(resolveConfig(inv.template.renderer, inv.template.config)),
     data: {
       title: inv.title, slug: inv.slug, status: inv.status,
       coupleNames: [first(groom), first(bride)].filter(Boolean).join(' & '),
@@ -56,8 +56,8 @@ export async function getPublicPayload(slug: string, token?: string): Promise<Re
   const guest = token ? await prisma.guest.findFirst({ where: { invitationId: inv.id, token }, select: { name: true, token: true } }) : null
   return {
     renderer: snap.renderer,
-    // URL aset latar ikut dibekukan di snapshot.
-    config: { ...resolveConfig(snap.renderer, snap.config), assets: (snap.config as RenderConfig).assets },
+    // URL aset latar & definisi ornamen kustom ikut dibekukan di snapshot.
+    config: { ...resolveConfig(snap.renderer, snap.config), assets: (snap.config as RenderConfig).assets, customOrnaments: (snap.config as RenderConfig).customOrnaments },
     data: { ...snap.data, slug, status: 'PUBLISHED', guestName: guest?.name ?? null, guestToken: guest?.token ?? null }
   }
 }

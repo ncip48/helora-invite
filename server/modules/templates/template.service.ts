@@ -4,8 +4,9 @@ import { Prisma } from '@prisma/client'
 import { prisma } from '../../utils/prisma'
 import { processImage } from '../../utils/image'
 import { deleteMediaQuietly, mediaStorage, mediaUrl, newTemplateAssetKey } from '../../utils/storage'
-import { collectAssetKeys, getRenderer, resolveConfig } from '#shared/templates/registry'
+import { collectAssetKeys, collectOrnamentKeys, getRenderer, resolveConfig } from '#shared/templates/registry'
 import { hydrateConfig } from './assets'
+import { assertOrnamentsExist } from '../ornaments/ornament.service'
 import type { createTemplateSchema, updateTemplateSchema, categorySchema } from '#shared/schemas/template'
 
 const isUnique = (e: unknown) => e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002'
@@ -16,7 +17,7 @@ const select = {
 type Row = Prisma.TemplateGetPayload<{ select: typeof select }>
 
 const toDto = ({ thumbnail, config, _count, ...t }: Row) => ({
-  ...t, thumbnailUrl: mediaUrl(thumbnail), config: hydrateConfig(resolveConfig(t.renderer, config)), invitationCount: _count.invitations
+  ...t, thumbnailUrl: mediaUrl(thumbnail), config: resolveConfig(t.renderer, config), invitationCount: _count.invitations
 })
 
 export async function listTemplates() {
@@ -25,7 +26,8 @@ export async function listTemplates() {
 export async function getTemplate(id: string) {
   const t = await prisma.template.findUnique({ where: { id }, select })
   if (!t) throw notFound('Template')
-  return toDto(t)
+  const dto = toDto(t)
+  return { ...dto, config: await hydrateConfig(dto.config) } // detail: lengkap dengan URL aset & ornamen kustom
 }
 
 export async function createTemplate(input: z.output<typeof createTemplateSchema>) {
@@ -49,6 +51,7 @@ export async function updateTemplate(id: string, input: z.output<typeof updateTe
   await getTemplate(id)
   // Latar bergambar hanya boleh merujuk aset milik template ini (mencegah memakai file template/undangan lain).
   if (collectAssetKeys(input.config).some((k) => !k.startsWith(`templates/${id}/bg/`))) throw httpError(422, 'Aset latar tidak valid untuk template ini.')
+  await assertOrnamentsExist(collectOrnamentKeys(input.config)) // ornamen kustom yang dirujuk harus ada
   await prisma.template.update({
     where: { id },
     data: { name: input.name, description: input.description ?? null, categoryId: input.categoryId ?? null, isActive: input.isActive, config: input.config }

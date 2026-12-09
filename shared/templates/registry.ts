@@ -157,24 +157,11 @@ function createThemeDefaults(options: {
   fontBody: BodyFont
   lightText?: boolean
 }): TemplateConfig {
-  const blocks = Object.fromEntries(
-    DESIGN_BLOCKS.map((key) => [
-      key,
-      {
-        ...classicDefaults.blocks[key],
-        ...(options.lightText ? { tone: 'light' as const } : {}),
-      },
-    ]),
-  ) as TemplateConfig['blocks']
-
-  return {
-    palette: options.palette,
-    fontHeading: options.fontHeading,
-    fontBody: options.fontBody,
-    sections: { ...allSections },
-    order: [...defaultOrder],
-    blocks,
+  const blocks = {} as TemplateConfig['blocks']
+  for (const key of DESIGN_BLOCKS) {
+    blocks[key] = { ...structuredClone(classicDefaults.blocks[key]), ornaments: [], ...(options.lightText ? { tone: 'light' as const } : {}) }
   }
+  return { palette: options.palette, fontHeading: options.fontHeading, fontBody: options.fontBody, sections: { ...allSections }, order: [...defaultOrder], blocks }
 }
 
 

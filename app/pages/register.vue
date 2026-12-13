@@ -48,7 +48,7 @@ async function submit() {
     </FormsFormField>
     <FormsFormField label="Password" for="password" :error="errors.password"
       hint="Minimal 8 karakter, mengandung huruf dan angka.">
-      <FormPasswordInput id="password" v-model="form.password" autocomplete="new-password"
+      <FormsFormPasswordInput id="password" v-model="form.password" autocomplete="new-password"
         :invalid="!!errors.password" />
     </FormsFormField>
     <button class="btn btn-primary btn-block" type="submit" :disabled="pending">

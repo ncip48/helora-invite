@@ -142,7 +142,7 @@ async function remove(u: UserRow) {
             class="input" type="email" :aria-invalid="errors.email ? true : undefined"></FormsFormField>
         <FormsFormField v-if="!editing" label="Password awal" for="u-pw" :error="errors.password"
           hint="Minimal 8 karakter, huruf dan angka.">
-          <FormPasswordInput id="u-pw" v-model="form.password" autocomplete="new-password"
+          <FormsFormPasswordInput id="u-pw" v-model="form.password" autocomplete="new-password"
             :invalid="!!errors.password" />
         </FormsFormField>
         <fieldset v-if="can('role.assign')" class="field">

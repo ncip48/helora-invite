@@ -60,12 +60,12 @@ async function savePassword() {
     <section class="card card-pad mt-6 grid max-w-lg gap-4" aria-labelledby="p-pw">
       <h2 id="p-pw" class="text-lg font-extrabold">Ganti password</h2>
       <FormsFormField label="Password saat ini" for="cur" :error="pwErrors.currentPassword">
-        <FormPasswordInput id="cur" v-model="pw.currentPassword" autocomplete="current-password"
+        <FormsFormPasswordInput id="cur" v-model="pw.currentPassword" autocomplete="current-password"
           :invalid="!!pwErrors.currentPassword" />
       </FormsFormField>
       <FormsFormField label="Password baru" for="new" :error="pwErrors.newPassword"
         hint="Minimal 8 karakter, mengandung huruf dan angka.">
-        <FormPasswordInput id="new" v-model="pw.newPassword" autocomplete="new-password"
+        <FormsFormPasswordInput id="new" v-model="pw.newPassword" autocomplete="new-password"
           :invalid="!!pwErrors.newPassword" />
       </FormsFormField>
       <button class="btn btn-dark btn-sm justify-self-start" :disabled="savingPw" @click="savePassword">Perbarui

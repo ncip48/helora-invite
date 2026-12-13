@@ -35,7 +35,8 @@ async function submit() {
     <div v-if="formError" class="alert alert-danger" role="alert"><span>{{ formError }}</span></div>
     <FormsFormField label="Password baru" for="password" :error="errors.password"
       hint="Minimal 8 karakter, mengandung huruf dan angka.">
-      <FormPasswordInput id="password" v-model="password" autocomplete="new-password" :invalid="!!errors.password" />
+      <FormsFormPasswordInput id="password" v-model="password" autocomplete="new-password"
+        :invalid="!!errors.password" />
     </FormsFormField>
     <button class="btn btn-primary btn-block" type="submit" :disabled="pending">
       <span v-if="pending" class="spinner" aria-hidden="true" />Simpan password

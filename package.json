@@ -2,6 +2,21 @@
   "name": "helora-invite",
   "private": true,
   "type": "module",
+  "pnpm": {
+    "supportedArchitectures": {
+      "os": [
+        "current",
+        "linux"
+      ],
+      "cpu": [
+        "current",
+        "x64"
+      ],
+      "libc": [
+        "glibc"
+      ]
+    }
+  }
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",

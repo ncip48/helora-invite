@@ -21,6 +21,9 @@ export default defineNuxtConfig({
       // pathPrefix: false,
     },
   ],
+  nitro: {
+    preset: 'node-server',
+  },
   runtimeConfig: {
     // Storage: 'local' (default, dev) atau 's3' (S3-compatible: AWS S3, R2, MinIO, ...). Override lewat env NUXT_*.
     // 'true' bila aplikasi berada di belakang reverse proxy tepercaya (Nginx, Cloudflare): IP klien dibaca dari X-Forwarded-For.

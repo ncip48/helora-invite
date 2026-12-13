@@ -75,9 +75,11 @@ const SIDES = [{ key: 'groom', title: 'Mempelai Pria' }, { key: 'bride', title: 
 
 <template>
   <form class="grid gap-6" novalidate @submit.prevent="save">
-    <input ref="photoInput" class="sr-only" type="file" :accept="ACCEPTED_IMAGE_TYPES" aria-label="Pilih foto mempelai" @change="onPhoto(($event.target as HTMLInputElement).files)">
+    <input ref="photoInput" class="sr-only" type="file" :accept="ACCEPTED_IMAGE_TYPES" aria-label="Pilih foto mempelai"
+      @change="onPhoto(($event.target as HTMLInputElement).files)">
     <div class="flex items-center justify-between gap-3">
-      <p class="page-lead !mt-0">Foto sampul diatur di tab Galeri. Foto mempelai dapat diunggah setelah data disimpan.</p>
+      <p class="page-lead !mt-0">Foto sampul diatur di tab Galeri. Foto mempelai dapat diunggah setelah data disimpan.
+      </p>
       <span v-if="dirty" class="badge badge-accent shrink-0">Belum disimpan</span>
     </div>
     <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
@@ -87,31 +89,48 @@ const SIDES = [{ key: 'groom', title: 'Mempelai Pria' }, { key: 'bride', title: 
         <legend class="sr-only">{{ s.title }}</legend>
         <h2 class="text-lg font-extrabold" aria-hidden="true">{{ s.title }}</h2>
         <div class="flex items-center gap-4">
-          <img v-if="photos[s.key]" :src="photos[s.key]!" :alt="`Foto ${s.title}`" class="size-20 rounded-full object-cover">
-          <span v-else class="avatar !size-20 !text-xl" aria-hidden="true">{{ (form[s.key].nickname || form[s.key].fullName || '?').slice(0, 1).toUpperCase() }}</span>
+          <img v-if="photos[s.key]" :src="photos[s.key]!" :alt="`Foto ${s.title}`"
+            class="size-20 rounded-full object-cover">
+          <span v-else class="avatar !size-20 !text-xl" aria-hidden="true">{{ (form[s.key].nickname ||
+            form[s.key].fullName || '?').slice(0, 1).toUpperCase() }}</span>
           <span v-if="writable" class="flex flex-wrap gap-2">
-            <button type="button" class="btn btn-ghost btn-xs" :disabled="!savedOnce || photoBusy === s.key" @click="pickPhoto(s.key)">{{ photos[s.key] ? 'Ganti foto' : 'Unggah foto' }}</button>
-            <button v-if="photos[s.key]" type="button" class="btn btn-ghost btn-xs" @click="removePhoto(s.key)">Hapus</button>
+            <button type="button" class="btn btn-ghost btn-xs" :disabled="!savedOnce || photoBusy === s.key"
+              @click="pickPhoto(s.key)">{{ photos[s.key] ? 'Ganti foto' : 'Unggah foto' }}</button>
+            <button v-if="photos[s.key]" type="button" class="btn btn-ghost btn-xs"
+              @click="removePhoto(s.key)">Hapus</button>
           </span>
         </div>
-        <FormField label="Nama lengkap" :for="`${s.key}-full`" :error="err(s.key, 'fullName')"><input :id="`${s.key}-full`" v-model="form[s.key].fullName" class="input" autocomplete="off" :aria-invalid="err(s.key, 'fullName') ? true : undefined"></FormField>
-        <FormField label="Nama panggilan" :for="`${s.key}-nick`" :error="err(s.key, 'nickname')"><input :id="`${s.key}-nick`" v-model="form[s.key].nickname" class="input"></FormField>
-        <FormField label="Nama ayah" :for="`${s.key}-father`" :error="err(s.key, 'fatherName')"><input :id="`${s.key}-father`" v-model="form[s.key].fatherName" class="input"></FormField>
-        <FormField label="Nama ibu" :for="`${s.key}-mother`" :error="err(s.key, 'motherName')"><input :id="`${s.key}-mother`" v-model="form[s.key].motherName" class="input"></FormField>
+        <FormsFormField label="Nama lengkap" :for="`${s.key}-full`" :error="err(s.key, 'fullName')"><input
+            :id="`${s.key}-full`" v-model="form[s.key].fullName" class="input" autocomplete="off"
+            :aria-invalid="err(s.key, 'fullName') ? true : undefined"></FormsFormField>
+        <FormsFormField label="Nama panggilan" :for="`${s.key}-nick`" :error="err(s.key, 'nickname')"><input
+            :id="`${s.key}-nick`" v-model="form[s.key].nickname" class="input"></FormsFormField>
+        <FormsFormField label="Nama ayah" :for="`${s.key}-father`" :error="err(s.key, 'fatherName')"><input
+            :id="`${s.key}-father`" v-model="form[s.key].fatherName" class="input"></FormsFormField>
+        <FormsFormField label="Nama ibu" :for="`${s.key}-mother`" :error="err(s.key, 'motherName')"><input
+            :id="`${s.key}-mother`" v-model="form[s.key].motherName" class="input"></FormsFormField>
         <div class="grid grid-cols-2 gap-3">
-          <FormField label="Anak ke-" :for="`${s.key}-order`" :error="err(s.key, 'childOrder')"><input :id="`${s.key}-order`" v-model="form[s.key].childOrder" class="input" inputmode="numeric"></FormField>
-          <FormField label="Instagram" :for="`${s.key}-ig`" :error="err(s.key, 'instagram')"><input :id="`${s.key}-ig`" v-model="form[s.key].instagram" class="input" placeholder="username"></FormField>
+          <FormsFormField label="Anak ke-" :for="`${s.key}-order`" :error="err(s.key, 'childOrder')"><input
+              :id="`${s.key}-order`" v-model="form[s.key].childOrder" class="input" inputmode="numeric">
+          </FormsFormField>
+          <FormsFormField label="Instagram" :for="`${s.key}-ig`" :error="err(s.key, 'instagram')"><input
+              :id="`${s.key}-ig`" v-model="form[s.key].instagram" class="input" placeholder="username">
+          </FormsFormField>
         </div>
       </fieldset>
     </div>
 
     <fieldset class="card card-pad grid max-w-3xl gap-4" :disabled="!writable">
       <legend class="sr-only">Pengantar dan kutipan</legend>
-      <FormField label="Pengantar" for="intro" :error="errors.introduction" hint="Ditampilkan di bagian pembuka undangan."><textarea id="intro" v-model="form.introduction" class="input textarea" maxlength="1000" /></FormField>
-      <FormField label="Kutipan" for="quote" :error="errors.quote"><textarea id="quote" v-model="form.quote" class="input textarea" maxlength="300" /></FormField>
+      <FormsFormField label="Pengantar" for="intro" :error="errors.introduction"
+        hint="Ditampilkan di bagian pembuka undangan."><textarea id="intro" v-model="form.introduction"
+          class="input textarea" maxlength="1000" /></FormsFormField>
+      <FormsFormField label="Kutipan" for="quote" :error="errors.quote"><textarea id="quote" v-model="form.quote"
+          class="input textarea" maxlength="300" /></FormsFormField>
     </fieldset>
 
-    <button v-if="writable" class="btn btn-primary btn-sm justify-self-start" type="submit" :disabled="saving || !dirty">
+    <button v-if="writable" class="btn btn-primary btn-sm justify-self-start" type="submit"
+      :disabled="saving || !dirty">
       <span v-if="saving" class="spinner" aria-hidden="true" />Simpan
     </button>
   </form>

@@ -66,19 +66,30 @@ async function removeThumb() { try { await $fetch(`${base}/thumbnail`, { method:
 
 <template>
   <div v-if="tpl" class="content content-wide">
-    <NuxtLink to="/dashboard/admin/templates" class="crumb"><ChevronLeft class="icon" aria-hidden="true" /> Templates</NuxtLink>
+    <NuxtLink to="/dashboard/admin/templates" class="crumb">
+      <ChevronLeft class="icon" aria-hidden="true" /> Templates
+    </NuxtLink>
     <div class="page-head">
       <div>
         <h1 class="page-title">{{ tpl.name }}</h1>
-        <p class="page-lead flex flex-wrap items-center gap-2"><code>{{ tpl.key }}</code> · {{ renderer?.name }} · dipakai {{ tpl.invitationCount }} undangan
-          <span class="badge" :class="{ 'badge-success': tpl.status === 'PUBLISHED', 'badge-danger': tpl.status === 'ARCHIVED' }">{{ tpl.status === 'PUBLISHED' ? 'Tayang' : tpl.status === 'ARCHIVED' ? 'Arsip' : 'Draft' }}</span></p>
+        <p class="page-lead flex flex-wrap items-center gap-2"><code>{{ tpl.key }}</code> · {{ renderer?.name }} ·
+          dipakai {{ tpl.invitationCount }} undangan
+          <span class="badge"
+            :class="{ 'badge-success': tpl.status === 'PUBLISHED', 'badge-danger': tpl.status === 'ARCHIVED' }">{{
+              tpl.status === 'PUBLISHED' ? 'Tayang' : tpl.status === 'ARCHIVED' ? 'Arsip' : 'Draft' }}</span>
+        </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span v-if="dirty" class="badge badge-accent">Belum disimpan</span>
-        <button v-if="tpl.status !== 'PUBLISHED' && can('template.publish')" class="btn btn-dark btn-sm" :disabled="dirty" :title="dirty ? 'Simpan perubahan dulu' : undefined" @click="setStatus('PUBLISHED')">Publish</button>
-        <button v-if="tpl.status === 'PUBLISHED' && can('template.update')" class="btn btn-ghost" @click="setStatus('DRAFT')">Jadikan draft</button>
-        <button v-if="tpl.status !== 'ARCHIVED' && can('template.archive')" class="btn btn-ghost" @click="setStatus('ARCHIVED')">Arsipkan</button>
-        <button v-if="can('template.update')" class="btn btn-primary btn-sm" :disabled="saving || !dirty" @click="save">Simpan</button>
+        <button v-if="tpl.status !== 'PUBLISHED' && can('template.publish')" class="btn btn-dark btn-sm"
+          :disabled="dirty" :title="dirty ? 'Simpan perubahan dulu' : undefined"
+          @click="setStatus('PUBLISHED')">Publish</button>
+        <button v-if="tpl.status === 'PUBLISHED' && can('template.update')" class="btn btn-ghost"
+          @click="setStatus('DRAFT')">Jadikan draft</button>
+        <button v-if="tpl.status !== 'ARCHIVED' && can('template.archive')" class="btn btn-ghost"
+          @click="setStatus('ARCHIVED')">Arsipkan</button>
+        <button v-if="can('template.update')" class="btn btn-primary btn-sm" :disabled="saving || !dirty"
+          @click="save">Simpan</button>
       </div>
     </div>
 
@@ -87,17 +98,28 @@ async function removeThumb() { try { await $fetch(`${base}/thumbnail`, { method:
       <div class="grid gap-6">
         <section class="card card-pad grid gap-4" aria-labelledby="g-h">
           <h2 id="g-h" class="text-lg font-extrabold">Informasi</h2>
-          <FormField label="Nama" for="f-name" :error="errors.name"><input id="f-name" v-model="form.name" class="input"></FormField>
-          <FormField label="Deskripsi" for="f-desc" :error="errors.description"><textarea id="f-desc" v-model="form.description" class="input textarea" maxlength="300" /></FormField>
-          <FormField label="Kategori" for="f-cat"><select id="f-cat" v-model="form.categoryId" class="input"><option value="">Tanpa kategori</option><option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option></select></FormField>
-          <label class="check"><input v-model="form.isActive" type="checkbox"> Tersedia untuk dipilih pengguna <span class="tpl-muted text-muted">(hanya jika berstatus Tayang)</span></label>
+          <FormsFormField label="Nama" for="f-name" :error="errors.name"><input id="f-name" v-model="form.name"
+              class="input"></FormsFormField>
+          <FormsFormField label="Deskripsi" for="f-desc" :error="errors.description"><textarea id="f-desc"
+              v-model="form.description" class="input textarea" maxlength="300" /></FormsFormField>
+          <FormsFormField label="Kategori" for="f-cat"><select id="f-cat" v-model="form.categoryId" class="input">
+              <option value="">Tanpa kategori</option>
+              <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
+            </select></FormsFormField>
+          <label class="check"><input v-model="form.isActive" type="checkbox"> Tersedia untuk dipilih pengguna
+            <span class="tpl-muted text-muted">(hanya jika berstatus Tayang)</span></label>
           <div class="flex items-center gap-4">
-            <img v-if="tpl.thumbnailUrl" :src="tpl.thumbnailUrl" alt="Thumbnail template" class="size-20 rounded-xl object-cover">
-            <span v-else class="grid size-20 place-items-center rounded-xl bg-sand-2 text-xs text-muted">Tanpa thumbnail</span>
+            <img v-if="tpl.thumbnailUrl" :src="tpl.thumbnailUrl" alt="Thumbnail template"
+              class="size-20 rounded-xl object-cover">
+            <span v-else class="grid size-20 place-items-center rounded-xl bg-sand-2 text-xs text-muted">Tanpa
+              thumbnail</span>
             <span class="flex flex-wrap gap-2">
-              <input ref="fileInput" class="sr-only" type="file" :accept="ACCEPTED_IMAGE_TYPES" aria-label="Pilih thumbnail" @change="onThumb(($event.target as HTMLInputElement).files)">
-              <button type="button" class="btn btn-ghost btn-xs" @click="fileInput?.click()">{{ tpl.thumbnailUrl ? 'Ganti' : 'Unggah' }} thumbnail</button>
-              <button v-if="tpl.thumbnailUrl" type="button" class="btn btn-ghost btn-xs" @click="removeThumb">Hapus</button>
+              <input ref="fileInput" class="sr-only" type="file" :accept="ACCEPTED_IMAGE_TYPES"
+                aria-label="Pilih thumbnail" @change="onThumb(($event.target as HTMLInputElement).files)">
+              <button type="button" class="btn btn-ghost btn-xs" @click="fileInput?.click()">{{ tpl.thumbnailUrl ?
+                'Ganti' : 'Unggah' }} thumbnail</button>
+              <button v-if="tpl.thumbnailUrl" type="button" class="btn btn-ghost btn-xs"
+                @click="removeThumb">Hapus</button>
             </span>
           </div>
         </section>
@@ -105,32 +127,47 @@ async function removeThumb() { try { await $fetch(`${base}/thumbnail`, { method:
         <section class="card card-pad grid gap-4" aria-labelledby="d-h">
           <h2 id="d-h" class="text-lg font-extrabold">Tampilan</h2>
           <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            <FormField v-for="[k, label] in PALETTE" :key="k" :label="label" :for="`c-${k}`" :error="errors[`config.palette.${k}`] ?? errors.config">
+            <FormsFormField v-for="[k, label] in PALETTE" :key="k" :label="label" :for="`c-${k}`"
+              :error="errors[`config.palette.${k}`] ?? errors.config">
               <div class="flex items-center gap-2">
-                <input :id="`c-${k}`" v-model="form.config.palette[k]" type="color" class="size-12 shrink-0 cursor-pointer rounded-lg border-[1.5px] border-line bg-card p-1" :aria-label="`Warna ${label}`">
-                <input v-model="form.config.palette[k]" class="input !h-12 font-mono text-sm uppercase" maxlength="7" :aria-label="`Kode warna ${label}`">
+                <input :id="`c-${k}`" v-model="form.config.palette[k]" type="color"
+                  class="size-12 shrink-0 cursor-pointer rounded-lg border-[1.5px] border-line bg-card p-1"
+                  :aria-label="`Warna ${label}`">
+                <input v-model="form.config.palette[k]" class="input !h-12 font-mono text-sm uppercase" maxlength="7"
+                  :aria-label="`Kode warna ${label}`">
               </div>
-            </FormField>
+            </FormsFormField>
           </div>
           <div class="grid gap-4 sm:grid-cols-2">
-            <FormField label="Font judul" for="f-fh"><select id="f-fh" v-model="form.config.fontHeading" class="input"><option v-for="(f, k) in FONT_HEADING" :key="k" :value="k">{{ f.label }}</option></select></FormField>
-            <FormField label="Font isi" for="f-fb"><select id="f-fb" v-model="form.config.fontBody" class="input"><option v-for="(f, k) in FONT_BODY" :key="k" :value="k">{{ f.label }}</option></select></FormField>
+            <FormsFormField label="Font judul" for="f-fh"><select id="f-fh" v-model="form.config.fontHeading"
+                class="input">
+                <option v-for="(f, k) in FONT_HEADING" :key="k" :value="k">{{ f.label }}</option>
+              </select></FormsFormField>
+            <FormsFormField label="Font isi" for="f-fb"><select id="f-fb" v-model="form.config.fontBody" class="input">
+                <option v-for="(f, k) in FONT_BODY" :key="k" :value="k">{{ f.label }}</option>
+              </select></FormsFormField>
           </div>
           <fieldset class="field">
             <legend class="label mb-2">Bagian yang ditampilkan</legend>
             <div class="check-grid">
-              <label v-for="s in SECTION_IDS" :key="s" class="check"><input v-model="form.config.sections[s]" type="checkbox" :disabled="!renderer?.supportedSections.includes(s)"> {{ SECTION_LABEL[s] }}</label>
+              <label v-for="s in SECTION_IDS" :key="s" class="check"><input v-model="form.config.sections[s]"
+                  type="checkbox" :disabled="!renderer?.supportedSections.includes(s)"> {{ SECTION_LABEL[s] }}</label>
             </div>
             <p class="hint">Cover, mempelai, acara, dan penutup selalu tampil.</p>
           </fieldset>
         </section>
 
-        <div v-if="can('template.delete')"><button class="btn btn-danger btn-sm" @click="remove">Hapus template</button></div>
+        <div v-if="can('template.delete')"><button class="btn btn-danger btn-sm" @click="remove">Hapus template</button>
+        </div>
       </div>
 
       <section aria-labelledby="pv-h" class="xl:sticky xl:top-[calc(var(--topbar-h)+24px)]">
         <h2 id="pv-h" class="mb-3 text-lg font-extrabold">Pratinjau langsung</h2>
-        <InvitationPreviewFrame><InvitationRenderer :renderer="tpl.renderer" :config="{ ...form.config, assets: tpl.config.assets, customOrnaments: tpl.config.customOrnaments }" :data="previewData" preview /></InvitationPreviewFrame>
+        <InvitationPreviewFrame>
+          <InvitationRenderer :renderer="tpl.renderer"
+            :config="{ ...form.config, assets: tpl.config.assets, customOrnaments: tpl.config.customOrnaments }"
+            :data="previewData" preview />
+        </InvitationPreviewFrame>
       </section>
     </div>
   </div>

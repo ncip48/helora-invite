@@ -55,39 +55,59 @@ async function copy(text: string) {
 <template>
   <div>
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="page-lead !mt-0">Rekening atau e-wallet untuk tamu yang ingin memberi hadiah. Jangan masukkan PIN, kode OTP, atau nomor kartu.</p>
-      <button v-if="writable" class="btn btn-primary btn-sm" @click="openDialog()"><Plus class="icon" aria-hidden="true" /> Tambah</button>
+      <p class="page-lead !mt-0">Rekening atau e-wallet untuk tamu yang ingin memberi hadiah. Jangan masukkan PIN, kode
+        OTP, atau nomor kartu.</p>
+      <button v-if="writable" class="btn btn-primary btn-sm" @click="openDialog()">
+        <Plus class="icon" aria-hidden="true" /> Tambah
+      </button>
     </div>
 
-    <UiEmptyState v-if="!gifts.length" class="mt-6" title="Belum ada data hadiah" text="Bagian ini opsional. Jika kosong, tidak ditampilkan di undangan." :icon="Gift" />
+    <UiEmptyState v-if="!gifts.length" class="mt-6" title="Belum ada data hadiah"
+      text="Bagian ini opsional. Jika kosong, tidak ditampilkan di undangan." :icon="Gift" />
     <ul v-else class="mt-6 grid gap-4 md:grid-cols-2">
       <li v-for="g in gifts" :key="g.id" class="card card-pad">
         <span class="badge badge-accent">{{ TYPE_LABEL[g.type] }}</span>
         <template v-if="g.type !== 'ADDRESS'">
           <h2 class="mt-3 text-lg font-extrabold">{{ g.provider }}</h2>
           <p class="mt-1 flex items-center gap-2 text-xl font-bold tracking-wide">{{ g.accountNumber }}
-            <button class="icon-btn-plain !size-8" :aria-label="`Salin nomor ${g.provider}`" @click="copy(g.accountNumber!)"><Copy class="icon" aria-hidden="true" /></button>
+            <button class="icon-btn-plain !size-8" :aria-label="`Salin nomor ${g.provider}`"
+              @click="copy(g.accountNumber!)">
+              <Copy class="icon" aria-hidden="true" />
+            </button>
           </p>
           <p class="text-sm text-muted">a.n. {{ g.accountHolder }}</p>
         </template>
         <p v-else class="mt-3 whitespace-pre-line text-sm font-semibold">{{ g.address }}</p>
         <p v-if="g.description" class="mt-2 text-sm text-muted">{{ g.description }}</p>
-        <div v-if="writable" class="mt-4 flex gap-2"><button class="btn btn-ghost btn-xs" @click="openDialog(g)">Ubah</button><button class="btn btn-danger btn-xs" @click="remove(g)">Hapus</button></div>
+        <div v-if="writable" class="mt-4 flex gap-2"><button class="btn btn-ghost btn-xs"
+            @click="openDialog(g)">Ubah</button><button class="btn btn-danger btn-xs" @click="remove(g)">Hapus</button>
+        </div>
       </li>
     </ul>
 
     <UiDialog v-model="open" :title="editingId ? 'Ubah data hadiah' : 'Tambah data hadiah'">
       <form class="grid gap-4" novalidate @submit.prevent="save">
         <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
-        <FormField label="Jenis" for="g-type"><select id="g-type" v-model="form.type" class="input"><option v-for="(l, k) in TYPE_LABEL" :key="k" :value="k">{{ l }}</option></select></FormField>
+        <FormsFormField label="Jenis" for="g-type"><select id="g-type" v-model="form.type" class="input">
+            <option v-for="(l, k) in TYPE_LABEL" :key="k" :value="k">{{ l }}</option>
+          </select></FormsFormField>
         <template v-if="form.type !== 'ADDRESS'">
-          <FormField :label="form.type === 'BANK' ? 'Nama bank' : 'Nama e-wallet'" for="g-prov" :error="errors.provider"><input id="g-prov" v-model="form.provider" class="input" :placeholder="form.type === 'BANK' ? 'BCA' : 'GoPay'"></FormField>
-          <FormField :label="form.type === 'BANK' ? 'Nomor rekening' : 'Nomor e-wallet'" for="g-num" :error="errors.accountNumber"><input id="g-num" v-model="form.accountNumber" class="input" inputmode="numeric" autocomplete="off"></FormField>
-          <FormField label="Atas nama" for="g-holder" :error="errors.accountHolder"><input id="g-holder" v-model="form.accountHolder" class="input"></FormField>
+          <FormsFormField :label="form.type === 'BANK' ? 'Nama bank' : 'Nama e-wallet'" for="g-prov"
+            :error="errors.provider"><input id="g-prov" v-model="form.provider" class="input"
+              :placeholder="form.type === 'BANK' ? 'BCA' : 'GoPay'"></FormsFormField>
+          <FormsFormField :label="form.type === 'BANK' ? 'Nomor rekening' : 'Nomor e-wallet'" for="g-num"
+            :error="errors.accountNumber"><input id="g-num" v-model="form.accountNumber" class="input"
+              inputmode="numeric" autocomplete="off"></FormsFormField>
+          <FormsFormField label="Atas nama" for="g-holder" :error="errors.accountHolder"><input id="g-holder"
+              v-model="form.accountHolder" class="input"></FormsFormField>
         </template>
-        <FormField v-else label="Alamat pengiriman kado" for="g-addr" :error="errors.address"><textarea id="g-addr" v-model="form.address" class="input textarea" maxlength="300" /></FormField>
-        <FormField label="Keterangan" for="g-desc" :error="errors.description" hint="Opsional."><input id="g-desc" v-model="form.description" class="input" maxlength="300"></FormField>
-        <div class="dialog-actions"><button type="button" class="btn btn-ghost" @click="open = false">Batal</button><button type="submit" class="btn btn-primary btn-sm" :disabled="saving">Simpan</button></div>
+        <FormsFormField v-else label="Alamat pengiriman kado" for="g-addr" :error="errors.address"><textarea id="g-addr"
+            v-model="form.address" class="input textarea" maxlength="300" /></FormsFormField>
+        <FormsFormField label="Keterangan" for="g-desc" :error="errors.description" hint="Opsional."><input id="g-desc"
+            v-model="form.description" class="input" maxlength="300"></FormsFormField>
+        <div class="dialog-actions"><button type="button" class="btn btn-ghost"
+            @click="open = false">Batal</button><button type="submit" class="btn btn-primary btn-sm"
+            :disabled="saving">Simpan</button></div>
       </form>
     </UiDialog>
   </div>

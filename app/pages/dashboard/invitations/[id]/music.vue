@@ -39,20 +39,31 @@ async function save() {
 
 <template>
   <form class="grid max-w-2xl gap-6" novalidate @submit.prevent="save">
-    <div class="alert alert-info">Browser memblokir pemutaran otomatis sebelum tamu berinteraksi. Undangan menyediakan tombol play/pause dan memulai musik saat tamu membuka undangan. Gunakan lagu yang hak pemakaiannya jelas.</div>
+    <div class="alert alert-info">Browser memblokir pemutaran otomatis sebelum tamu berinteraksi. Undangan menyediakan
+      tombol play/pause dan memulai musik saat tamu membuka undangan. Gunakan lagu yang hak pemakaiannya jelas.</div>
     <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
     <fieldset class="card card-pad grid gap-4" :disabled="!writable">
       <legend class="sr-only">Musik latar</legend>
-      <div class="flex items-center justify-between gap-3"><label class="check text-base font-bold"><input v-model="form.enabled" type="checkbox"> Aktifkan musik latar</label><span v-if="dirty" class="badge badge-accent">Belum disimpan</span></div>
-      <FormField label="URL audio (https)" for="m-url" :error="errors.audioUrl" hint="Tautan langsung ke file audio, mis. https://cdn.contoh.com/lagu.mp3"><input id="m-url" v-model="form.audioUrl" class="input" inputmode="url" :aria-invalid="errors.audioUrl ? true : undefined"></FormField>
+      <div class="flex items-center justify-between gap-3"><label class="check text-base font-bold"><input
+            v-model="form.enabled" type="checkbox"> Aktifkan musik latar</label><span v-if="dirty"
+          class="badge badge-accent">Belum disimpan</span></div>
+      <FormsFormField label="URL audio (https)" for="m-url" :error="errors.audioUrl"
+        hint="Tautan langsung ke file audio, mis. https://cdn.contoh.com/lagu.mp3"><input id="m-url"
+          v-model="form.audioUrl" class="input" inputmode="url" :aria-invalid="errors.audioUrl ? true : undefined">
+      </FormsFormField>
       <div class="grid gap-4 sm:grid-cols-2">
-        <FormField label="Judul lagu" for="m-title" :error="errors.title"><input id="m-title" v-model="form.title" class="input" maxlength="100"></FormField>
-        <FormField label="Artis" for="m-artist" :error="errors.artist"><input id="m-artist" v-model="form.artist" class="input" maxlength="100"></FormField>
+        <FormsFormField label="Judul lagu" for="m-title" :error="errors.title"><input id="m-title" v-model="form.title"
+            class="input" maxlength="100"></FormsFormField>
+        <FormsFormField label="Artis" for="m-artist" :error="errors.artist"><input id="m-artist" v-model="form.artist"
+            class="input" maxlength="100"></FormsFormField>
       </div>
-      <label class="check"><input v-model="form.autoplay" type="checkbox"> Coba putar otomatis saat undangan dibuka</label>
+      <label class="check"><input v-model="form.autoplay" type="checkbox"> Coba putar otomatis saat undangan
+        dibuka</label>
       <label class="check"><input v-model="form.loop" type="checkbox"> Ulangi terus (loop)</label>
-      <audio v-if="previewable" :src="form.audioUrl" controls preload="none" class="w-full" :loop="form.loop">Browser Anda tidak mendukung audio.</audio>
+      <audio v-if="previewable" :src="form.audioUrl" controls preload="none" class="w-full" :loop="form.loop">Browser
+        Anda tidak mendukung audio.</audio>
     </fieldset>
-    <button v-if="writable" class="btn btn-primary btn-sm justify-self-start" type="submit" :disabled="saving || !dirty"><span v-if="saving" class="spinner" aria-hidden="true" />Simpan</button>
+    <button v-if="writable" class="btn btn-primary btn-sm justify-self-start" type="submit"
+      :disabled="saving || !dirty"><span v-if="saving" class="spinner" aria-hidden="true" />Simpan</button>
   </form>
 </template>

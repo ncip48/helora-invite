@@ -58,14 +58,24 @@ async function remove(p: PermRow) {
         <h1 class="page-title">Permissions</h1>
         <p class="page-lead">Daftar izin yang dapat diberikan ke role. Format slug: <code>modul.aksi</code>.</p>
       </div>
-      <button v-if="can('permission.create')" class="btn btn-primary btn-sm" @click="openDialog()"><Plus class="icon" aria-hidden="true" /> Tambah permission</button>
+      <button v-if="can('permission.create')" class="btn btn-primary btn-sm" @click="openDialog()">
+        <Plus class="icon" aria-hidden="true" /> Tambah permission
+      </button>
     </div>
 
     <div class="mt-8">
       <UiEmptyState v-if="!perms?.length" title="Belum ada permission" :icon="KeyRound" />
       <div v-else class="table-wrap">
         <table class="table">
-          <thead><tr><th>Slug</th><th>Nama</th><th>Modul</th><th>Role</th><th><span class="sr-only">Aksi</span></th></tr></thead>
+          <thead>
+            <tr>
+              <th>Slug</th>
+              <th>Nama</th>
+              <th>Modul</th>
+              <th>Role</th>
+              <th><span class="sr-only">Aksi</span></th>
+            </tr>
+          </thead>
           <tbody>
             <tr v-for="p in perms" :key="p.id">
               <td data-label="Slug"><code>{{ p.slug }}</code></td>
@@ -74,8 +84,10 @@ async function remove(p: PermRow) {
               <td data-label="Role">{{ p.roleCount }}</td>
               <td data-label="Aksi">
                 <span class="inline-flex gap-2">
-                  <button v-if="can('permission.update')" class="btn btn-ghost btn-xs" @click="openDialog(p)">Ubah</button>
-                  <button v-if="can('permission.delete')" class="btn btn-danger btn-xs" @click="remove(p)">Hapus</button>
+                  <button v-if="can('permission.update')" class="btn btn-ghost btn-xs"
+                    @click="openDialog(p)">Ubah</button>
+                  <button v-if="can('permission.delete')" class="btn btn-danger btn-xs"
+                    @click="remove(p)">Hapus</button>
                 </span>
               </td>
             </tr>
@@ -88,11 +100,15 @@ async function remove(p: PermRow) {
       <form class="grid gap-4" novalidate @submit.prevent="save">
         <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
         <div class="grid grid-cols-2 gap-3">
-          <FormField label="Modul" for="p-mod" :error="errors.module"><input id="p-mod" v-model="form.module" class="input" :disabled="!!editing" :aria-invalid="errors.module ? true : undefined"></FormField>
-          <FormField label="Aksi" for="p-act" :error="errors.action"><input id="p-act" v-model="form.action" class="input" :disabled="!!editing" :aria-invalid="errors.action ? true : undefined"></FormField>
+          <FormsFormField label="Modul" for="p-mod" :error="errors.module"><input id="p-mod" v-model="form.module"
+              class="input" :disabled="!!editing" :aria-invalid="errors.module ? true : undefined"></FormsFormField>
+          <FormsFormField label="Aksi" for="p-act" :error="errors.action"><input id="p-act" v-model="form.action"
+              class="input" :disabled="!!editing" :aria-invalid="errors.action ? true : undefined"></FormsFormField>
         </div>
-        <FormField label="Nama" for="p-name" :error="errors.name"><input id="p-name" v-model="form.name" class="input" :aria-invalid="errors.name ? true : undefined"></FormField>
-        <FormField label="Deskripsi" for="p-desc" :error="errors.description"><textarea id="p-desc" v-model="form.description" class="input textarea" /></FormField>
+        <FormsFormField label="Nama" for="p-name" :error="errors.name"><input id="p-name" v-model="form.name"
+            class="input" :aria-invalid="errors.name ? true : undefined"></FormsFormField>
+        <FormsFormField label="Deskripsi" for="p-desc" :error="errors.description"><textarea id="p-desc"
+            v-model="form.description" class="input textarea" /></FormsFormField>
         <div class="dialog-actions">
           <button type="button" class="btn btn-ghost" @click="open = false">Batal</button>
           <button type="submit" class="btn btn-primary btn-sm" :disabled="saving">Simpan</button>

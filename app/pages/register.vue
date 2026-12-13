@@ -38,18 +38,23 @@ async function submit() {
     <div v-if="formError" class="alert alert-danger" role="alert">
       <AlertCircle class="icon mt-0.5 text-base" aria-hidden="true" /><span>{{ formError }}</span>
     </div>
-    <FormField label="Nama lengkap" for="name" :error="errors.name">
-      <input id="name" v-model="form.name" class="input" autocomplete="name" :aria-invalid="errors.name ? true : undefined">
-    </FormField>
-    <FormField label="Email" for="email" :error="errors.email">
-      <input id="email" v-model="form.email" class="input" type="email" autocomplete="username" :aria-invalid="errors.email ? true : undefined">
-    </FormField>
-    <FormField label="Password" for="password" :error="errors.password" hint="Minimal 8 karakter, mengandung huruf dan angka.">
-      <FormPasswordInput id="password" v-model="form.password" autocomplete="new-password" :invalid="!!errors.password" />
-    </FormField>
+    <FormsFormField label="Nama lengkap" for="name" :error="errors.name">
+      <input id="name" v-model="form.name" class="input" autocomplete="name"
+        :aria-invalid="errors.name ? true : undefined">
+    </FormsFormField>
+    <FormsFormField label="Email" for="email" :error="errors.email">
+      <input id="email" v-model="form.email" class="input" type="email" autocomplete="username"
+        :aria-invalid="errors.email ? true : undefined">
+    </FormsFormField>
+    <FormsFormField label="Password" for="password" :error="errors.password"
+      hint="Minimal 8 karakter, mengandung huruf dan angka.">
+      <FormPasswordInput id="password" v-model="form.password" autocomplete="new-password"
+        :invalid="!!errors.password" />
+    </FormsFormField>
     <button class="btn btn-primary btn-block" type="submit" :disabled="pending">
       <span v-if="pending" class="spinner" aria-hidden="true" />{{ pending ? 'Memproses…' : 'Daftar' }}
     </button>
   </form>
-  <p class="mt-7 text-sm text-muted">Sudah punya akun? <NuxtLink to="/login" class="link">Masuk</NuxtLink></p>
+  <p class="mt-7 text-sm text-muted">Sudah punya akun? <NuxtLink to="/login" class="link">Masuk</NuxtLink>
+  </p>
 </template>

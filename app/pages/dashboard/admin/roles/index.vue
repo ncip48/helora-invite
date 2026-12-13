@@ -58,17 +58,30 @@ async function remove(r: RoleRow) {
         <h1 class="page-title">Roles</h1>
         <p class="page-lead">Satu user dapat memiliki banyak role. Atur permission tiap role di halaman detail.</p>
       </div>
-      <button v-if="can('role.create')" class="btn btn-primary btn-sm" @click="openDialog()"><Plus class="icon" aria-hidden="true" /> Tambah role</button>
+      <button v-if="can('role.create')" class="btn btn-primary btn-sm" @click="openDialog()">
+        <Plus class="icon" aria-hidden="true" /> Tambah role
+      </button>
     </div>
 
     <div class="mt-8">
       <UiEmptyState v-if="!roles?.length" title="Belum ada role" :icon="ShieldCheck" />
       <div v-else class="table-wrap">
         <table class="table">
-          <thead><tr><th>Role</th><th>Slug</th><th>Permission</th><th>User</th><th><span class="sr-only">Aksi</span></th></tr></thead>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Slug</th>
+              <th>Permission</th>
+              <th>User</th>
+              <th><span class="sr-only">Aksi</span></th>
+            </tr>
+          </thead>
           <tbody>
             <tr v-for="r in roles" :key="r.id">
-              <td data-label="Role"><strong>{{ r.name }}</strong><span v-if="r.isSystem" class="badge ml-2">Sistem</span><div class="text-[13px] text-muted max-md:hidden">{{ r.description }}</div></td>
+              <td data-label="Role"><strong>{{ r.name }}</strong><span v-if="r.isSystem"
+                  class="badge ml-2">Sistem</span>
+                <div class="text-[13px] text-muted max-md:hidden">{{ r.description }}</div>
+              </td>
               <td data-label="Slug"><code>{{ r.slug }}</code></td>
               <td data-label="Permission">{{ r.slug === 'super-administrator' ? 'Semua' : r.permissionCount }}</td>
               <td data-label="User">{{ r.userCount }}</td>
@@ -76,7 +89,8 @@ async function remove(r: RoleRow) {
                 <span class="inline-flex gap-2">
                   <NuxtLink :to="`/dashboard/admin/roles/${r.id}`" class="btn btn-ghost btn-xs">Permission</NuxtLink>
                   <button v-if="can('role.update')" class="btn btn-ghost btn-xs" @click="openDialog(r)">Ubah</button>
-                  <button v-if="can('role.delete') && !r.isSystem" class="btn btn-danger btn-xs" @click="remove(r)">Hapus</button>
+                  <button v-if="can('role.delete') && !r.isSystem" class="btn btn-danger btn-xs"
+                    @click="remove(r)">Hapus</button>
                 </span>
               </td>
             </tr>
@@ -88,9 +102,14 @@ async function remove(r: RoleRow) {
     <UiDialog v-model="open" :title="editing ? 'Ubah role' : 'Tambah role'">
       <form class="grid gap-4" novalidate @submit.prevent="save">
         <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
-        <FormField label="Nama" for="r-name" :error="errors.name"><input id="r-name" v-model="form.name" class="input" :aria-invalid="errors.name ? true : undefined"></FormField>
-        <FormField label="Slug" for="r-slug" :error="errors.slug" :hint="editing ? 'Slug tidak dapat diubah.' : 'Huruf kecil, angka, tanda hubung.'"><input id="r-slug" v-model="form.slug" class="input" :disabled="!!editing" :aria-invalid="errors.slug ? true : undefined"></FormField>
-        <FormField label="Deskripsi" for="r-desc" :error="errors.description"><textarea id="r-desc" v-model="form.description" class="input textarea" /></FormField>
+        <FormsFormField label="Nama" for="r-name" :error="errors.name"><input id="r-name" v-model="form.name"
+            class="input" :aria-invalid="errors.name ? true : undefined"></FormsFormField>
+        <FormsFormField label="Slug" for="r-slug" :error="errors.slug"
+          :hint="editing ? 'Slug tidak dapat diubah.' : 'Huruf kecil, angka, tanda hubung.'"><input id="r-slug"
+            v-model="form.slug" class="input" :disabled="!!editing" :aria-invalid="errors.slug ? true : undefined">
+        </FormsFormField>
+        <FormsFormField label="Deskripsi" for="r-desc" :error="errors.description"><textarea id="r-desc"
+            v-model="form.description" class="input textarea" /></FormsFormField>
         <div class="dialog-actions">
           <button type="button" class="btn btn-ghost" @click="open = false">Batal</button>
           <button type="submit" class="btn btn-primary btn-sm" :disabled="saving">Simpan</button>

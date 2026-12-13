@@ -39,20 +39,38 @@ async function remove(c: Cat) {
 <template>
   <div class="content content-wide">
     <div class="page-head">
-      <div><p class="crumb">Administrasi Sistem</p><h1 class="page-title">Kategori Template</h1></div>
-      <button v-if="can('template-category.create')" class="btn btn-primary btn-sm" @click="openDialog()"><Plus class="icon" aria-hidden="true" /> Tambah kategori</button>
+      <div>
+        <p class="crumb">Administrasi Sistem</p>
+        <h1 class="page-title">Kategori Template</h1>
+      </div>
+      <button v-if="can('template-category.create')" class="btn btn-primary btn-sm" @click="openDialog()">
+        <Plus class="icon" aria-hidden="true" /> Tambah kategori
+      </button>
     </div>
     <div class="mt-8">
       <UiEmptyState v-if="!cats?.length" title="Belum ada kategori" :icon="Tags" />
       <div v-else class="table-wrap">
         <table class="table">
-          <thead><tr><th>Nama</th><th>Slug</th><th>Urutan</th><th>Template</th><th><span class="sr-only">Aksi</span></th></tr></thead>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Slug</th>
+              <th>Urutan</th>
+              <th>Template</th>
+              <th><span class="sr-only">Aksi</span></th>
+            </tr>
+          </thead>
           <tbody>
             <tr v-for="c in cats" :key="c.id">
-              <td data-label="Nama"><strong>{{ c.name }}</strong></td><td data-label="Slug"><code>{{ c.slug }}</code></td><td data-label="Urutan">{{ c.sortOrder }}</td><td data-label="Template">{{ c.templateCount }}</td>
+              <td data-label="Nama"><strong>{{ c.name }}</strong></td>
+              <td data-label="Slug"><code>{{ c.slug }}</code></td>
+              <td data-label="Urutan">{{ c.sortOrder }}</td>
+              <td data-label="Template">{{ c.templateCount }}</td>
               <td data-label="Aksi"><span class="inline-flex gap-2">
-                <button v-if="can('template-category.update')" class="btn btn-ghost btn-xs" @click="openDialog(c)">Ubah</button>
-                <button v-if="can('template-category.delete')" class="btn btn-danger btn-xs" @click="remove(c)">Hapus</button></span></td>
+                  <button v-if="can('template-category.update')" class="btn btn-ghost btn-xs"
+                    @click="openDialog(c)">Ubah</button>
+                  <button v-if="can('template-category.delete')" class="btn btn-danger btn-xs"
+                    @click="remove(c)">Hapus</button></span></td>
             </tr>
           </tbody>
         </table>
@@ -61,10 +79,15 @@ async function remove(c: Cat) {
     <UiDialog v-model="open" :title="editing ? 'Ubah kategori' : 'Tambah kategori'">
       <form class="grid gap-4" novalidate @submit.prevent="save">
         <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
-        <FormField label="Nama" for="c-name" :error="errors.name"><input id="c-name" v-model="form.name" class="input"></FormField>
-        <FormField label="Slug" for="c-slug" :error="errors.slug"><input id="c-slug" v-model="form.slug" class="input"></FormField>
-        <FormField label="Urutan" for="c-ord" :error="errors.sortOrder"><input id="c-ord" v-model.number="form.sortOrder" class="input" type="number" min="0"></FormField>
-        <div class="dialog-actions"><button type="button" class="btn btn-ghost" @click="open = false">Batal</button><button type="submit" class="btn btn-primary btn-sm" :disabled="saving">Simpan</button></div>
+        <FormsFormField label="Nama" for="c-name" :error="errors.name"><input id="c-name" v-model="form.name"
+            class="input"></FormsFormField>
+        <FormsFormField label="Slug" for="c-slug" :error="errors.slug"><input id="c-slug" v-model="form.slug"
+            class="input"></FormsFormField>
+        <FormsFormField label="Urutan" for="c-ord" :error="errors.sortOrder"><input id="c-ord"
+            v-model.number="form.sortOrder" class="input" type="number" min="0"></FormsFormField>
+        <div class="dialog-actions"><button type="button" class="btn btn-ghost"
+            @click="open = false">Batal</button><button type="submit" class="btn btn-primary btn-sm"
+            :disabled="saving">Simpan</button></div>
       </form>
     </UiDialog>
   </div>

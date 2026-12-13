@@ -29,14 +29,18 @@ async function submit() {
   <h2 class="page-title">Lupa password</h2>
   <p class="page-lead">Masukkan email akun Anda. Jika terdaftar, kami kirimkan tautan untuk membuat password baru.</p>
 
-  <div v-if="sent" class="alert alert-info mt-7" role="status">Jika email terdaftar, tautan reset sudah dikirim. Tautan berlaku 1 jam.</div>
+  <div v-if="sent" class="alert alert-info mt-7" role="status">Jika email terdaftar, tautan reset sudah dikirim. Tautan
+    berlaku 1 jam.</div>
   <form v-else class="mt-7 grid gap-[18px]" novalidate @submit.prevent="submit">
-    <FormField label="Email" for="email" :error="error">
-      <input id="email" v-model="email" class="input" type="email" autocomplete="username" :aria-invalid="error ? true : undefined">
-    </FormField>
+    <FormsFormField label="Email" for="email" :error="error">
+      <input id="email" v-model="email" class="input" type="email" autocomplete="username"
+        :aria-invalid="error ? true : undefined">
+    </FormsFormField>
     <button class="btn btn-primary btn-block" type="submit" :disabled="pending">
       <span v-if="pending" class="spinner" aria-hidden="true" />Kirim tautan reset
     </button>
   </form>
-  <p class="mt-7 text-sm"><NuxtLink to="/login" class="link">Kembali ke halaman masuk</NuxtLink></p>
+  <p class="mt-7 text-sm">
+    <NuxtLink to="/login" class="link">Kembali ke halaman masuk</NuxtLink>
+  </p>
 </template>

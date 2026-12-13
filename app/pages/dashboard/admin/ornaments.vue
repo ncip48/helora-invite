@@ -97,30 +97,49 @@ const tint = { color: '#7a5a3a' }
       <div>
         <p class="crumb">Administrasi Sistem</p>
         <h1 class="page-title">Ornamen</h1>
-        <p class="page-lead">Pustaka ornamen untuk builder template. Tambahkan ornamen sendiri dalam bentuk SVG atau PNG/WebP transparan.</p>
+        <p class="page-lead">Pustaka ornamen untuk builder template. Tambahkan ornamen sendiri dalam bentuk SVG atau
+          PNG/WebP transparan.</p>
       </div>
-      <button v-if="can('ornament.create')" class="btn btn-primary btn-sm" @click="openCreate"><Plus class="icon" aria-hidden="true" /> Tambah ornamen</button>
+      <button v-if="can('ornament.create')" class="btn btn-primary btn-sm" @click="openCreate">
+        <Plus class="icon" aria-hidden="true" /> Tambah ornamen
+      </button>
     </div>
-    <input ref="replaceInput" class="sr-only" type="file" accept=".svg,image/svg+xml,image/png,image/webp,image/jpeg" aria-label="Pilih berkas pengganti" @change="onReplace(($event.target as HTMLInputElement).files)">
+    <input ref="replaceInput" class="sr-only" type="file" accept=".svg,image/svg+xml,image/png,image/webp,image/jpeg"
+      aria-label="Pilih berkas pengganti" @change="onReplace(($event.target as HTMLInputElement).files)">
 
     <h2 class="section-label">Ornamen kustom ({{ rows.length }})</h2>
-    <UiEmptyState v-if="!rows.length" title="Belum ada ornamen kustom" text="Unggah SVG (bisa diwarnai mengikuti tema) atau PNG/WebP transparan. Ornamen langsung tersedia di builder." :icon="Flower2" />
+    <UiEmptyState v-if="!rows.length" title="Belum ada ornamen kustom"
+      text="Unggah SVG (bisa diwarnai mengikuti tema) atau PNG/WebP transparan. Ornamen langsung tersedia di builder."
+      :icon="Flower2" />
     <ul v-else class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
       <li v-for="r in rows" :key="r.id" class="card overflow-hidden" :class="!r.isActive && 'opacity-70'">
-        <div class="grid h-36 place-items-center bg-sand-2 p-4" :style="r.def.kind === 'svg' && r.def.recolorable ? tint : undefined"><div class="w-full max-w-[150px]"><InvitationOrnamentArt :id="r.def.key" :custom="customMap" /></div></div>
+        <div class="grid h-36 place-items-center bg-sand-2 p-4"
+          :style="r.def.kind === 'svg' && r.def.recolorable ? tint : undefined">
+          <div class="w-full max-w-[150px]">
+            <InvitationOrnamentArt :id="r.def.key" :custom="customMap" />
+          </div>
+        </div>
         <div class="grid gap-2 p-4">
           <div><strong class="block">{{ r.def.name }}</strong><code class="text-xs">{{ r.def.key }}</code></div>
           <div class="flex flex-wrap gap-1.5">
             <span class="badge">{{ CATEGORY_LABEL[r.def.category] }}</span>
             <span class="badge badge-ink">{{ r.def.kind === 'svg' ? 'SVG' : 'Gambar' }}</span>
-            <span v-if="r.def.kind === 'svg'" class="badge" :class="r.def.recolorable ? 'badge-success' : ''">{{ r.def.recolorable ? 'Ikut warna tema' : 'Warna asli' }}</span>
+            <span v-if="r.def.kind === 'svg'" class="badge" :class="r.def.recolorable ? 'badge-success' : ''">{{
+              r.def.recolorable ? 'Ikut warna tema' : 'Warna asli' }}</span>
             <span v-if="!r.isActive" class="badge badge-danger">Nonaktif</span>
           </div>
-          <p class="text-xs text-muted">{{ r.usage.length ? `Dipakai di ${[...new Set(r.usage)].join(', ')}` : 'Belum dipakai' }}</p>
+          <p class="text-xs text-muted">{{ r.usage.length ? `Dipakai di ${[...new Set(r.usage)].join(', ')}` : `Belum
+            dipakai` }}</p>
           <div class="flex flex-wrap gap-1.5">
             <button v-if="can('ornament.update')" class="btn btn-ghost btn-xs" @click="openEdit(r)">Ubah</button>
-            <button v-if="can('ornament.update')" class="btn btn-ghost btn-xs" title="Ganti berkas" @click="pickReplace(r)"><RefreshCw class="icon" aria-hidden="true" /> Berkas</button>
-            <button v-if="can('ornament.delete')" class="icon-btn-plain !size-[34px] hover:!text-danger" :aria-label="`Hapus ${r.def.name}`" @click="remove(r)"><Trash2 class="icon" aria-hidden="true" /></button>
+            <button v-if="can('ornament.update')" class="btn btn-ghost btn-xs" title="Ganti berkas"
+              @click="pickReplace(r)">
+              <RefreshCw class="icon" aria-hidden="true" /> Berkas
+            </button>
+            <button v-if="can('ornament.delete')" class="icon-btn-plain !size-[34px] hover:!text-danger"
+              :aria-label="`Hapus ${r.def.name}`" @click="remove(r)">
+              <Trash2 class="icon" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </li>
@@ -130,8 +149,13 @@ const tint = { color: '#7a5a3a' }
     <p class="page-lead mb-4 !mt-0">Bawaan aplikasi, selalu tersedia dan tidak dapat diubah.</p>
     <ul class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
       <li v-for="o in ORNAMENT_LIST" :key="o.id" class="card p-3 text-center">
-        <div class="grid h-20 place-items-center rounded-lg bg-sand-2 p-2" :style="tint"><div class="w-full max-w-[100px]"><InvitationOrnamentArt :id="o.id" /></div></div>
-        <strong class="mt-2 block text-sm">{{ o.name }}</strong><span class="badge mt-1">{{ CATEGORY_LABEL[o.category] }}</span>
+        <div class="grid h-20 place-items-center rounded-lg bg-sand-2 p-2" :style="tint">
+          <div class="w-full max-w-[100px]">
+            <InvitationOrnamentArt :id="o.id" />
+          </div>
+        </div>
+        <strong class="mt-2 block text-sm">{{ o.name }}</strong><span class="badge mt-1">{{ CATEGORY_LABEL[o.category]
+          }}</span>
       </li>
     </ul>
 
@@ -140,26 +164,45 @@ const tint = { color: '#7a5a3a' }
         <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
         <div class="field">
           <span class="label">Berkas ornamen</span>
-          <input ref="fileInput" class="sr-only" type="file" accept=".svg,image/svg+xml,image/png,image/webp,image/jpeg" aria-label="Pilih berkas ornamen" @change="onPick(($event.target as HTMLInputElement).files)">
-          <div class="flex flex-wrap items-center gap-3"><button type="button" class="btn btn-ghost btn-xs" @click="fileInput?.click()"><Upload class="icon" aria-hidden="true" /> {{ file ? 'Ganti berkas' : 'Pilih berkas' }}</button><span v-if="file" class="text-sm">{{ file.name }}</span></div>
+          <input ref="fileInput" class="sr-only" type="file" accept=".svg,image/svg+xml,image/png,image/webp,image/jpeg"
+            aria-label="Pilih berkas ornamen" @change="onPick(($event.target as HTMLInputElement).files)">
+          <div class="flex flex-wrap items-center gap-3"><button type="button" class="btn btn-ghost btn-xs"
+              @click="fileInput?.click()">
+              <Upload class="icon" aria-hidden="true" /> {{ file ? 'Ganti berkas' : 'Pilih berkas' }}
+            </button><span v-if="file" class="text-sm">{{ file.name }}</span></div>
           <p v-if="errors.file" class="field-error" role="alert">{{ errors.file }}</p>
-          <p class="hint">SVG (maks 300 KB): bentuk dasar dengan warna solid. Gradasi, teks, gambar tertanam, dan skrip tidak didukung dan akan ditolak. PNG/WebP/JPG (maks 10 MB): gunakan latar transparan.</p>
+          <p class="hint">SVG (maks 300 KB): bentuk dasar dengan warna solid. Gradasi, teks, gambar tertanam, dan skrip
+            tidak didukung dan akan ditolak. PNG/WebP/JPG (maks 10 MB): gunakan latar transparan.</p>
         </div>
-        <FormField label="Nama" for="o-name" :error="errors.name"><input id="o-name" v-model="form.name" class="input" maxlength="60" :aria-invalid="errors.name ? true : undefined"></FormField>
-        <FormField label="Kategori" for="o-cat"><select id="o-cat" v-model="form.category" class="input"><option v-for="c in ORNAMENT_CATEGORIES" :key="c" :value="c">{{ CATEGORY_LABEL[c] }}</option></select></FormField>
-        <FormField label="Key" for="o-key" :error="errors.key" hint="Pengenal unik di desain template. Tidak bisa diubah setelah dibuat."><input id="o-key" v-model="form.key" class="input" maxlength="41" :aria-invalid="errors.key ? true : undefined"></FormField>
-        <label v-if="!file || isSvgFile(file)" class="check"><input v-model="form.recolorable" type="checkbox"> Ikut warna tema (SVG satu warna). Matikan untuk mempertahankan warna asli.</label>
-        <div class="dialog-actions"><button type="button" class="btn btn-ghost" @click="open = false">Batal</button><button type="submit" class="btn btn-primary btn-sm" :disabled="saving"><span v-if="saving" class="spinner" aria-hidden="true" />Tambahkan</button></div>
+        <FormsFormField label="Nama" for="o-name" :error="errors.name"><input id="o-name" v-model="form.name"
+            class="input" maxlength="60" :aria-invalid="errors.name ? true : undefined"></FormsFormField>
+        <FormsFormField label="Kategori" for="o-cat"><select id="o-cat" v-model="form.category" class="input">
+            <option v-for="c in ORNAMENT_CATEGORIES" :key="c" :value="c">{{ CATEGORY_LABEL[c] }}</option>
+          </select></FormsFormField>
+        <FormsFormField label="Key" for="o-key" :error="errors.key"
+          hint="Pengenal unik di desain template. Tidak bisa diubah setelah dibuat."><input id="o-key"
+            v-model="form.key" class="input" maxlength="41" :aria-invalid="errors.key ? true : undefined">
+        </FormsFormField>
+        <label v-if="!file || isSvgFile(file)" class="check"><input v-model="form.recolorable" type="checkbox">
+          Ikut warna tema (SVG satu warna). Matikan untuk mempertahankan warna asli.</label>
+        <div class="dialog-actions"><button type="button" class="btn btn-ghost"
+            @click="open = false">Batal</button><button type="submit" class="btn btn-primary btn-sm"
+            :disabled="saving"><span v-if="saving" class="spinner" aria-hidden="true" />Tambahkan</button></div>
       </form>
     </UiDialog>
 
     <UiDialog v-model="editOpen" title="Ubah ornamen">
       <form class="grid gap-4" novalidate @submit.prevent="saveEdit">
         <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
-        <FormField label="Nama" for="e-name" :error="errors.name"><input id="e-name" v-model="eform.name" class="input" maxlength="60"></FormField>
-        <FormField label="Kategori" for="e-cat"><select id="e-cat" v-model="eform.category" class="input"><option v-for="c in ORNAMENT_CATEGORIES" :key="c" :value="c">{{ CATEGORY_LABEL[c] }}</option></select></FormField>
+        <FormsFormField label="Nama" for="e-name" :error="errors.name"><input id="e-name" v-model="eform.name"
+            class="input" maxlength="60"></FormsFormField>
+        <FormsFormField label="Kategori" for="e-cat"><select id="e-cat" v-model="eform.category" class="input">
+            <option v-for="c in ORNAMENT_CATEGORIES" :key="c" :value="c">{{ CATEGORY_LABEL[c] }}</option>
+          </select></FormsFormField>
         <label class="check"><input v-model="eform.isActive" type="checkbox"> Tersedia di picker builder</label>
-        <div class="dialog-actions"><button type="button" class="btn btn-ghost" @click="editOpen = false">Batal</button><button type="submit" class="btn btn-primary btn-sm" :disabled="saving">Simpan</button></div>
+        <div class="dialog-actions"><button type="button" class="btn btn-ghost"
+            @click="editOpen = false">Batal</button><button type="submit" class="btn btn-primary btn-sm"
+            :disabled="saving">Simpan</button></div>
       </form>
     </UiDialog>
   </div>

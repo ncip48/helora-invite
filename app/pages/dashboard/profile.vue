@@ -47,17 +47,29 @@ async function savePassword() {
 
     <section class="card card-pad mt-8 grid max-w-lg gap-4" aria-labelledby="p-info">
       <h2 id="p-info" class="text-lg font-extrabold">Informasi akun</h2>
-      <FormField label="Email" for="p-email" hint="Email tidak dapat diubah sendiri."><input id="p-email" class="input" :value="user?.email" disabled></FormField>
-      <FormField label="Nama" for="p-name" :error="nameErrors.name"><input id="p-name" v-model="name" class="input" autocomplete="name" :aria-invalid="nameErrors.name ? true : undefined"></FormField>
-      <div class="flex flex-wrap gap-2"><span v-for="r in user?.roles" :key="r.id" class="badge">{{ r.name }}</span></div>
-      <button class="btn btn-primary btn-sm justify-self-start" :disabled="savingName" @click="saveProfile">Simpan</button>
+      <FormsFormField label="Email" for="p-email" hint="Email tidak dapat diubah sendiri."><input id="p-email"
+          class="input" :value="user?.email" disabled></FormsFormField>
+      <FormsFormField label="Nama" for="p-name" :error="nameErrors.name"><input id="p-name" v-model="name" class="input"
+          autocomplete="name" :aria-invalid="nameErrors.name ? true : undefined"></FormsFormField>
+      <div class="flex flex-wrap gap-2"><span v-for="r in user?.roles" :key="r.id" class="badge">{{ r.name }}</span>
+      </div>
+      <button class="btn btn-primary btn-sm justify-self-start" :disabled="savingName"
+        @click="saveProfile">Simpan</button>
     </section>
 
     <section class="card card-pad mt-6 grid max-w-lg gap-4" aria-labelledby="p-pw">
       <h2 id="p-pw" class="text-lg font-extrabold">Ganti password</h2>
-      <FormField label="Password saat ini" for="cur" :error="pwErrors.currentPassword"><FormPasswordInput id="cur" v-model="pw.currentPassword" autocomplete="current-password" :invalid="!!pwErrors.currentPassword" /></FormField>
-      <FormField label="Password baru" for="new" :error="pwErrors.newPassword" hint="Minimal 8 karakter, mengandung huruf dan angka."><FormPasswordInput id="new" v-model="pw.newPassword" autocomplete="new-password" :invalid="!!pwErrors.newPassword" /></FormField>
-      <button class="btn btn-dark btn-sm justify-self-start" :disabled="savingPw" @click="savePassword">Perbarui password</button>
+      <FormsFormField label="Password saat ini" for="cur" :error="pwErrors.currentPassword">
+        <FormPasswordInput id="cur" v-model="pw.currentPassword" autocomplete="current-password"
+          :invalid="!!pwErrors.currentPassword" />
+      </FormsFormField>
+      <FormsFormField label="Password baru" for="new" :error="pwErrors.newPassword"
+        hint="Minimal 8 karakter, mengandung huruf dan angka.">
+        <FormPasswordInput id="new" v-model="pw.newPassword" autocomplete="new-password"
+          :invalid="!!pwErrors.newPassword" />
+      </FormsFormField>
+      <button class="btn btn-dark btn-sm justify-self-start" :disabled="savingPw" @click="savePassword">Perbarui
+        password</button>
     </section>
   </div>
 </template>

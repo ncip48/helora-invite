@@ -73,12 +73,17 @@ async function remove(u: UserRow) {
         <h1 class="page-title">Users</h1>
         <p class="page-lead">Kelola akun pengguna dan role-nya.</p>
       </div>
-      <button v-if="can('user.create')" class="btn btn-primary btn-sm" @click="openDialog()"><Plus class="icon" aria-hidden="true" /> Tambah user</button>
+      <button v-if="can('user.create')" class="btn btn-primary btn-sm" @click="openDialog()">
+        <Plus class="icon" aria-hidden="true" /> Tambah user
+      </button>
     </div>
 
     <div class="input-wrap mt-7 max-w-sm">
-      <input v-model="search" class="input input-action" type="search" placeholder="Cari nama atau email" aria-label="Cari user">
-      <span class="input-addon pointer-events-none"><Search class="icon" aria-hidden="true" /></span>
+      <input v-model="search" class="input input-action" type="search" placeholder="Cari nama atau email"
+        aria-label="Cari user">
+      <span class="input-addon pointer-events-none">
+        <Search class="icon" aria-hidden="true" />
+      </span>
     </div>
 
     <div class="mt-5">
@@ -86,18 +91,33 @@ async function remove(u: UserRow) {
       <UiEmptyState v-else-if="!data?.items.length" title="Tidak ada user" text="Coba kata kunci lain." :icon="Users" />
       <div v-else class="table-wrap">
         <table class="table">
-          <thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>Dibuat</th><th><span class="sr-only">Aksi</span></th></tr></thead>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Dibuat</th>
+              <th><span class="sr-only">Aksi</span></th>
+            </tr>
+          </thead>
           <tbody>
             <tr v-for="u in data.items" :key="u.id">
-              <td data-label="Nama"><strong>{{ u.name }}</strong><span v-if="u.id === me?.id" class="badge badge-accent ml-2">Anda</span></td>
+              <td data-label="Nama"><strong>{{ u.name }}</strong><span v-if="u.id === me?.id"
+                  class="badge badge-accent ml-2">Anda</span></td>
               <td data-label="Email">{{ u.email }}</td>
-              <td data-label="Role"><span class="inline-flex flex-wrap justify-end gap-1"><span v-for="r in u.roles" :key="r.id" class="badge">{{ r.name }}</span><span v-if="!u.roles.length" class="text-muted">—</span></span></td>
-              <td data-label="Status"><span class="badge" :class="u.disabledAt ? 'badge-danger' : 'badge-success'">{{ u.disabledAt ? 'Nonaktif' : 'Aktif' }}</span></td>
+              <td data-label="Role"><span class="inline-flex flex-wrap justify-end gap-1"><span v-for="r in u.roles"
+                    :key="r.id" class="badge">{{ r.name }}</span><span v-if="!u.roles.length"
+                    class="text-muted">—</span></span></td>
+              <td data-label="Status"><span class="badge" :class="u.disabledAt ? 'badge-danger' : 'badge-success'">{{
+                u.disabledAt ? 'Nonaktif' : 'Aktif' }}</span></td>
               <td data-label="Dibuat">{{ format(new Date(u.createdAt), 'dd MMM yyyy') }}</td>
               <td data-label="Aksi">
                 <span class="inline-flex gap-2">
-                  <button v-if="can('user.update') || can('role.assign')" class="btn btn-ghost btn-xs" @click="openDialog(u)">Ubah</button>
-                  <button v-if="can('user.delete') && u.id !== me?.id" class="btn btn-danger btn-xs" @click="remove(u)">Hapus</button>
+                  <button v-if="can('user.update') || can('role.assign')" class="btn btn-ghost btn-xs"
+                    @click="openDialog(u)">Ubah</button>
+                  <button v-if="can('user.delete') && u.id !== me?.id" class="btn btn-danger btn-xs"
+                    @click="remove(u)">Hapus</button>
                 </span>
               </td>
             </tr>
@@ -116,16 +136,24 @@ async function remove(u: UserRow) {
     <UiDialog v-model="open" :title="editing ? 'Ubah user' : 'Tambah user'">
       <form class="grid gap-4" novalidate @submit.prevent="save">
         <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
-        <FormField label="Nama" for="u-name" :error="errors.name"><input id="u-name" v-model="form.name" class="input" :aria-invalid="errors.name ? true : undefined"></FormField>
-        <FormField label="Email" for="u-email" :error="errors.email"><input id="u-email" v-model="form.email" class="input" type="email" :aria-invalid="errors.email ? true : undefined"></FormField>
-        <FormField v-if="!editing" label="Password awal" for="u-pw" :error="errors.password" hint="Minimal 8 karakter, huruf dan angka."><FormPasswordInput id="u-pw" v-model="form.password" autocomplete="new-password" :invalid="!!errors.password" /></FormField>
+        <FormsFormField label="Nama" for="u-name" :error="errors.name"><input id="u-name" v-model="form.name"
+            class="input" :aria-invalid="errors.name ? true : undefined"></FormsFormField>
+        <FormsFormField label="Email" for="u-email" :error="errors.email"><input id="u-email" v-model="form.email"
+            class="input" type="email" :aria-invalid="errors.email ? true : undefined"></FormsFormField>
+        <FormsFormField v-if="!editing" label="Password awal" for="u-pw" :error="errors.password"
+          hint="Minimal 8 karakter, huruf dan angka.">
+          <FormPasswordInput id="u-pw" v-model="form.password" autocomplete="new-password"
+            :invalid="!!errors.password" />
+        </FormsFormField>
         <fieldset v-if="can('role.assign')" class="field">
           <legend class="label mb-2">Role</legend>
           <div class="check-grid">
-            <label v-for="r in roles" :key="r.id" class="check"><input v-model="form.roleIds" type="checkbox" :value="r.id"> {{ r.name }}</label>
+            <label v-for="r in roles" :key="r.id" class="check"><input v-model="form.roleIds" type="checkbox"
+                :value="r.id"> {{ r.name }}</label>
           </div>
         </fieldset>
-        <label v-if="editing && can('user.update')" class="check"><input v-model="form.disabled" type="checkbox"> Nonaktifkan akun</label>
+        <label v-if="editing && can('user.update')" class="check"><input v-model="form.disabled" type="checkbox">
+          Nonaktifkan akun</label>
         <div class="dialog-actions">
           <button type="button" class="btn btn-ghost" @click="open = false">Batal</button>
           <button type="submit" class="btn btn-primary btn-sm" :disabled="saving">Simpan</button>

@@ -33,9 +33,10 @@ async function submit() {
   <h2 class="page-title">Buat password baru</h2>
   <form class="mt-7 grid gap-[18px]" novalidate @submit.prevent="submit">
     <div v-if="formError" class="alert alert-danger" role="alert"><span>{{ formError }}</span></div>
-    <FormField label="Password baru" for="password" :error="errors.password" hint="Minimal 8 karakter, mengandung huruf dan angka.">
+    <FormsFormField label="Password baru" for="password" :error="errors.password"
+      hint="Minimal 8 karakter, mengandung huruf dan angka.">
       <FormPasswordInput id="password" v-model="password" autocomplete="new-password" :invalid="!!errors.password" />
-    </FormField>
+    </FormsFormField>
     <button class="btn btn-primary btn-block" type="submit" :disabled="pending">
       <span v-if="pending" class="spinner" aria-hidden="true" />Simpan password
     </button>

@@ -77,42 +77,72 @@ async function saveBulk() {
 <template>
   <div>
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="page-lead !mt-0">{{ guests.length }} tamu. Tiap tamu punya tautan personal yang menampilkan namanya di undangan.</p>
+      <p class="page-lead !mt-0">{{ guests.length }} tamu. Tiap tamu punya tautan personal yang menampilkan namanya di
+        undangan.</p>
       <div v-if="writable && can('guest.create')" class="flex gap-2">
-        <button class="btn btn-ghost" @click="bulkOpen = true"><ListPlus class="icon" aria-hidden="true" /> Tambah banyak</button>
-        <button class="btn btn-primary btn-sm" @click="openDialog()"><Plus class="icon" aria-hidden="true" /> Tambah tamu</button>
+        <button class="btn btn-ghost" @click="bulkOpen = true">
+          <ListPlus class="icon" aria-hidden="true" /> Tambah banyak
+        </button>
+        <button class="btn btn-primary btn-sm" @click="openDialog()">
+          <Plus class="icon" aria-hidden="true" /> Tambah tamu
+        </button>
       </div>
     </div>
-    <div v-if="invitation.status !== 'PUBLISHED'" class="alert alert-info mt-4">Tautan personal baru bisa dibuka tamu setelah undangan dipublikasikan.</div>
+    <div v-if="invitation.status !== 'PUBLISHED'" class="alert alert-info mt-4">Tautan personal baru bisa dibuka tamu
+      setelah undangan dipublikasikan.</div>
 
     <div v-if="guests.length" class="mt-5 flex flex-wrap gap-3">
-      <input v-model="search" type="search" class="input max-w-xs" placeholder="Cari nama, grup, kategori" aria-label="Cari tamu">
-      <select v-model="group" class="input max-w-[200px]" aria-label="Filter grup"><option value="">Semua grup</option><option v-for="g in groups" :key="g" :value="g">{{ g }}</option></select>
+      <input v-model="search" type="search" class="input max-w-xs" placeholder="Cari nama, grup, kategori"
+        aria-label="Cari tamu">
+      <select v-model="group" class="input max-w-[200px]" aria-label="Filter grup">
+        <option value="">Semua grup</option>
+        <option v-for="g in groups" :key="g" :value="g">{{ g }}</option>
+      </select>
     </div>
 
     <div class="mt-5">
-      <UiEmptyState v-if="!guests.length" title="Belum ada tamu" text="Tambahkan tamu satu per satu, atau tempel daftar nama sekaligus." :icon="Users" />
+      <UiEmptyState v-if="!guests.length" title="Belum ada tamu"
+        text="Tambahkan tamu satu per satu, atau tempel daftar nama sekaligus." :icon="Users" />
       <p v-else-if="!rows.length" class="card card-pad text-sm text-muted">Tidak ada tamu yang cocok.</p>
       <div v-else class="table-wrap">
         <table class="table">
-          <thead><tr><th>Nama</th><th>Grup</th><th>Pengiriman</th><th>RSVP</th><th><span class="sr-only">Aksi</span></th></tr></thead>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Grup</th>
+              <th>Pengiriman</th>
+              <th>RSVP</th>
+              <th><span class="sr-only">Aksi</span></th>
+            </tr>
+          </thead>
           <tbody>
             <tr v-for="g in rows" :key="g.id">
-              <td data-label="Nama"><strong>{{ g.name }}</strong><span v-if="g.category" class="block text-[13px] text-muted">{{ g.category }}</span></td>
+              <td data-label="Nama"><strong>{{ g.name }}</strong><span v-if="g.category"
+                  class="block text-[13px] text-muted">{{ g.category }}</span></td>
               <td data-label="Grup">{{ g.groupName ?? '—' }}</td>
               <td data-label="Pengiriman">
-                <select v-if="writable && can('guest.update')" class="input !h-9 !w-auto !py-0 text-sm" :value="g.deliveryStatus" :aria-label="`Status pengiriman ${g.name}`" @change="setDelivery(g, ($event.target as HTMLSelectElement).value as Guest['deliveryStatus'])">
+                <select v-if="writable && can('guest.update')" class="input !h-9 !w-auto !py-0 text-sm"
+                  :value="g.deliveryStatus" :aria-label="`Status pengiriman ${g.name}`"
+                  @change="setDelivery(g, ($event.target as HTMLSelectElement).value as Guest['deliveryStatus'])">
                   <option v-for="(l, k) in DELIVERY" :key="k" :value="k">{{ l }}</option>
                 </select>
                 <template v-else>{{ DELIVERY[g.deliveryStatus] }}</template>
               </td>
-              <td data-label="RSVP"><span v-if="g.rsvp" :class="RSVP_LABEL[g.rsvp.status][0]">{{ RSVP_LABEL[g.rsvp.status][1] }}<template v-if="g.rsvp.status === 'ATTENDING'"> · {{ g.rsvp.guestCount }}</template></span><span v-else class="text-muted">Belum</span></td>
+              <td data-label="RSVP"><span v-if="g.rsvp" :class="RSVP_LABEL[g.rsvp.status][0]">{{
+                RSVP_LABEL[g.rsvp.status][1]
+                  }}<template v-if="g.rsvp.status === 'ATTENDING'"> · {{ g.rsvp.guestCount }}</template></span><span
+                  v-else class="text-muted">Belum</span></td>
               <td data-label="Aksi">
                 <span class="inline-flex flex-wrap justify-end gap-1.5">
-                  <button class="btn btn-ghost btn-xs" @click="copyLink(g)"><Copy class="icon" aria-hidden="true" /> Salin tautan</button>
+                  <button class="btn btn-ghost btn-xs" @click="copyLink(g)">
+                    <Copy class="icon" aria-hidden="true" /> Salin tautan
+                  </button>
                   <template v-if="writable">
                     <button v-if="can('guest.update')" class="btn btn-ghost btn-xs" @click="openDialog(g)">Ubah</button>
-                    <button v-if="can('guest.update')" class="icon-btn-plain !size-[34px]" :aria-label="`Buat tautan baru untuk ${g.name}`" title="Buat tautan baru" @click="regenerate(g)"><RefreshCw class="icon" aria-hidden="true" /></button>
+                    <button v-if="can('guest.update')" class="icon-btn-plain !size-[34px]"
+                      :aria-label="`Buat tautan baru untuk ${g.name}`" title="Buat tautan baru" @click="regenerate(g)">
+                      <RefreshCw class="icon" aria-hidden="true" />
+                    </button>
                     <button v-if="can('guest.delete')" class="btn btn-danger btn-xs" @click="remove(g)">Hapus</button>
                   </template>
                 </span>
@@ -126,21 +156,37 @@ async function saveBulk() {
     <UiDialog v-model="open" :title="editing ? 'Ubah tamu' : 'Tambah tamu'">
       <form class="grid gap-4" novalidate @submit.prevent="save">
         <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
-        <FormField label="Nama" for="gu-name" :error="errors.name"><input id="gu-name" v-model="form.name" class="input" maxlength="100" :aria-invalid="errors.name ? true : undefined"></FormField>
-        <FormField label="Grup" for="gu-group" :error="errors.groupName" hint="Opsional. Contoh: Keluarga, Kantor, Teman SMA"><input id="gu-group" v-model="form.groupName" class="input" list="group-list" maxlength="50"><datalist id="group-list"><option v-for="g in groups" :key="g" :value="g" /></datalist></FormField>
-        <FormField label="Kategori" for="gu-cat" :error="errors.category" hint="Opsional. Contoh: VIP, Reguler"><input id="gu-cat" v-model="form.category" class="input" maxlength="50"></FormField>
-        <div class="dialog-actions"><button type="button" class="btn btn-ghost" @click="open = false">Batal</button><button type="submit" class="btn btn-primary btn-sm" :disabled="saving">Simpan</button></div>
+        <FormsFormField label="Nama" for="gu-name" :error="errors.name"><input id="gu-name" v-model="form.name"
+            class="input" maxlength="100" :aria-invalid="errors.name ? true : undefined"></FormsFormField>
+        <FormsFormField label="Grup" for="gu-group" :error="errors.groupName"
+          hint="Opsional. Contoh: Keluarga, Kantor, Teman SMA"><input id="gu-group" v-model="form.groupName"
+            class="input" list="group-list" maxlength="50"><datalist id="group-list">
+            <option v-for="g in groups" :key="g" :value="g" />
+          </datalist></FormsFormField>
+        <FormsFormField label="Kategori" for="gu-cat" :error="errors.category" hint="Opsional. Contoh: VIP, Reguler">
+          <input id="gu-cat" v-model="form.category" class="input" maxlength="50">
+        </FormsFormField>
+        <div class="dialog-actions"><button type="button" class="btn btn-ghost"
+            @click="open = false">Batal</button><button type="submit" class="btn btn-primary btn-sm"
+            :disabled="saving">Simpan</button></div>
       </form>
     </UiDialog>
 
-    <UiDialog v-model="bulkOpen" title="Tambah banyak tamu" description="Satu nama per baris. Untuk menentukan grup per tamu, tulis “Nama, Grup”.">
+    <UiDialog v-model="bulkOpen" title="Tambah banyak tamu"
+      description="Satu nama per baris. Untuk menentukan grup per tamu, tulis “Nama, Grup”.">
       <form class="grid gap-4" novalidate @submit.prevent="saveBulk">
-        <FormField label="Daftar nama" for="bk-names" :error="bulkError"><textarea id="bk-names" v-model="bulk.names" class="input textarea min-h-40" placeholder="Budi Santoso, Keluarga&#10;Siti Aminah, Kantor" /></FormField>
+        <FormsFormField label="Daftar nama" for="bk-names" :error="bulkError"><textarea id="bk-names"
+            v-model="bulk.names" class="input textarea min-h-40"
+            placeholder="Budi Santoso, Keluarga&#10;Siti Aminah, Kantor" /></FormsFormField>
         <div class="grid grid-cols-2 gap-3">
-          <FormField label="Grup bawaan" for="bk-group"><input id="bk-group" v-model="bulk.groupName" class="input" maxlength="50"></FormField>
-          <FormField label="Kategori" for="bk-cat"><input id="bk-cat" v-model="bulk.category" class="input" maxlength="50"></FormField>
+          <FormsFormField label="Grup bawaan" for="bk-group"><input id="bk-group" v-model="bulk.groupName" class="input"
+              maxlength="50"></FormsFormField>
+          <FormsFormField label="Kategori" for="bk-cat"><input id="bk-cat" v-model="bulk.category" class="input"
+              maxlength="50"></FormsFormField>
         </div>
-        <div class="dialog-actions"><button type="button" class="btn btn-ghost" @click="bulkOpen = false">Batal</button><button type="submit" class="btn btn-primary btn-sm" :disabled="saving">Tambahkan</button></div>
+        <div class="dialog-actions"><button type="button" class="btn btn-ghost"
+            @click="bulkOpen = false">Batal</button><button type="submit" class="btn btn-primary btn-sm"
+            :disabled="saving">Tambahkan</button></div>
       </form>
     </UiDialog>
   </div>

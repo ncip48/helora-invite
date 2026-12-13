@@ -50,22 +50,28 @@ async function submit() {
 
     <form class="card card-pad mt-8 grid max-w-xl gap-5" novalidate @submit.prevent="submit">
       <div v-if="errors.form" class="alert alert-danger" role="alert">{{ errors.form }}</div>
-      <FormField label="Judul undangan" for="title" :error="errors.title" hint="Contoh: Pernikahan Andika & Sarah">
-        <input id="title" v-model="form.title" class="input" maxlength="120" :aria-invalid="errors.title ? true : undefined">
-      </FormField>
-      <FormField label="Alamat undangan (slug)" for="slug" :error="errors.slug">
-        <input id="slug" v-model="form.slug" class="input" maxlength="60" autocomplete="off" :aria-invalid="errors.slug ? true : undefined" @input="slugTouched = true" @blur="checkSlug">
+      <FormsFormField label="Judul undangan" for="title" :error="errors.title" hint="Contoh: Pernikahan Andika & Sarah">
+        <input id="title" v-model="form.title" class="input" maxlength="120"
+          :aria-invalid="errors.title ? true : undefined">
+      </FormsFormField>
+      <FormsFormField label="Alamat undangan (slug)" for="slug" :error="errors.slug">
+        <input id="slug" v-model="form.slug" class="input" maxlength="60" autocomplete="off"
+          :aria-invalid="errors.slug ? true : undefined" @input="slugTouched = true" @blur="checkSlug">
         <p class="hint">{{ useRequestURL().origin }}/i/<strong>{{ form.slug || 'alamat-anda' }}</strong></p>
-        <p v-if="slugInfo" class="hint" :class="slugInfo.ok ? 'text-success' : '!text-danger'" role="status">{{ slugInfo.text }}</p>
-      </FormField>
+        <p v-if="slugInfo" class="hint" :class="slugInfo.ok ? 'text-success' : '!text-danger'" role="status">{{
+          slugInfo.text }}</p>
+      </FormsFormField>
       <fieldset class="field">
         <legend class="label mb-2">Template</legend>
-        <p v-if="!templates?.length" class="alert alert-info">Belum ada template yang tersedia. Hubungi administrator.</p>
+        <p v-if="!templates?.length" class="alert alert-info">Belum ada template yang tersedia. Hubungi
+          administrator.</p>
         <div class="grid gap-3">
-          <label v-for="t in templates" :key="t.id" class="role-option cursor-pointer" :class="form.templateId === t.id && '!border-ink'">
+          <label v-for="t in templates" :key="t.id" class="role-option cursor-pointer"
+            :class="form.templateId === t.id && '!border-ink'">
             <input v-model="form.templateId" type="radio" name="template" :value="t.id" class="size-[18px] accent-ink">
             <img v-if="t.thumbnailUrl" :src="t.thumbnailUrl" alt="" class="size-14 shrink-0 rounded-lg object-cover">
-            <span class="flex-1"><span class="role-option-name">{{ t.name }}</span><span class="role-option-desc">{{ t.description }}</span></span>
+            <span class="flex-1"><span class="role-option-name">{{ t.name }}</span><span class="role-option-desc">{{
+              t.description }}</span></span>
           </label>
         </div>
         <p v-if="errors.templateId" class="field-error" role="alert">{{ errors.templateId }}</p>

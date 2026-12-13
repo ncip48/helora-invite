@@ -16,7 +16,7 @@
         "glibc"
       ]
     }
-  }
+  },
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",

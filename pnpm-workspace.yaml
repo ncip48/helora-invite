@@ -5,6 +5,7 @@ allowBuilds:
   esbuild: true
   prisma: true
   sharp: true
+  
 supportedArchitectures:
   os:
     - current

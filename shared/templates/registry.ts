@@ -240,11 +240,31 @@ export const RENDERERS = {
       fontBody: 'jakarta',
     }),
   },
-
   'joglo': {
     key: 'joglo',
     name: 'Joglo',
     description: 'Adat jawa dengan tema Rumah Joglo.',
+    supportedSections: SECTION_IDS,
+    defaultConfig: modernDefaults,
+  },
+  'feed-theme': {
+    key: 'feed-theme',
+    name: 'Feed Theme',
+    description: 'Tema feed media sosial.',
+    supportedSections: SECTION_IDS,
+    defaultConfig: modernDefaults,
+  },
+  'boarding-theme': {
+    key: 'boarding-theme',
+    name: 'Boarding Theme',
+    description: 'Tema boarding pass.',
+    supportedSections: SECTION_IDS,
+    defaultConfig: modernDefaults,
+  },
+  'islami-minimalist': {
+    key: 'islami-minimalist',
+    name: 'Islami Minimalist',
+    description: 'Tema islam minimalist.',
     supportedSections: SECTION_IDS,
     defaultConfig: modernDefaults,
   },

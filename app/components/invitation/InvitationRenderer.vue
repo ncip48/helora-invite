@@ -7,6 +7,9 @@ import Javanese from './templates/Javanese.vue'
 import RoyalIslamic from './templates/RoyalIslamic.vue'
 import DustyRose from './templates/DustyRose.vue'
 import Joglo from './templates/Joglo.vue'
+import FeedTheme from './templates/FeedTheme.vue'
+import BoardingTheme from './templates/BoardingTheme.vue'
+import IslamiTheme from './templates/IslamiTheme.vue'
 
 /** Pemetaan renderer registry → komponen. Kunci tak dikenal jatuh ke Classic Elegant. */
 const COMPONENTS = {
@@ -15,7 +18,10 @@ const COMPONENTS = {
   javanese: Javanese,
   'royal-islamic': RoyalIslamic,
   'dusty-rose': DustyRose,
-  'joglo': Joglo
+  'joglo': Joglo,
+  'feed-theme': FeedTheme,
+  'boarding-theme': BoardingTheme,
+  'islami-minimalist': IslamiTheme,
 } as const
 
 const props = defineProps<{

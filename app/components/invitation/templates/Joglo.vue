@@ -417,10 +417,6 @@ onBeforeUnmount(() => { clearTimeout(timer); io?.disconnect() })
                 <img class="gn" src="/themes/joglo/gunungan.webp" alt="">
                 <p>Terima kasih telah menjadi bagian dari cerita dan kebahagiaan kami.</p>
                 <h2>{{ groomNick }} &amp; {{ brideNick }}</h2>
-                <div v-if="!preview || data.status === 'PUBLISHED'" class="aksi"><a class="btn" :href="wa"
-                        target="_blank" rel="noopener noreferrer">Bagikan via WhatsApp</a><button type="button"
-                        class="btn outline-btn" @click="copy(url, 'Tautan undangan disalin.')">Salin tautan</button>
-                </div>
                 <button id="ulang" type="button" @click="replay">↻ Putar kembali pembukaan</button>
                 <span class="cap">JOGLO HERITAGE · SELARAS</span>
             </footer>
@@ -434,3 +430,5 @@ onBeforeUnmount(() => { clearTimeout(timer); io?.disconnect() })
         </template>
     </div>
 </template>
+
+<style scoped src="~/assets/css/joglo.css"></style>

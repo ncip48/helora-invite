@@ -240,6 +240,14 @@ export const RENDERERS = {
       fontBody: 'jakarta',
     }),
   },
+
+  'joglo': {
+    key: 'joglo',
+    name: 'Joglo',
+    description: 'Adat jawa dengan tema Rumah Joglo.',
+    supportedSections: SECTION_IDS,
+    defaultConfig: modernDefaults,
+  },
 } as const satisfies Record<string, RendererDefinition>
 
 export type RendererKey = keyof typeof RENDERERS

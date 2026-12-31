@@ -6,6 +6,7 @@ import ModernMinimalist from './templates/ModernMinimalist.vue'
 import Javanese from './templates/Javanese.vue'
 import RoyalIslamic from './templates/RoyalIslamic.vue'
 import DustyRose from './templates/DustyRose.vue'
+import Joglo from './templates/Joglo.vue'
 
 /** Pemetaan renderer registry → komponen. Kunci tak dikenal jatuh ke Classic Elegant. */
 const COMPONENTS = {
@@ -14,6 +15,7 @@ const COMPONENTS = {
   javanese: Javanese,
   'royal-islamic': RoyalIslamic,
   'dusty-rose': DustyRose,
+  'joglo': Joglo
 } as const
 
 const props = defineProps<{

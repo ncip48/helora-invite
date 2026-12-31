@@ -233,7 +233,7 @@ onBeforeUnmount(() => { clearTimeout(timer); io?.disconnect() })
                 <p class="tempat">di tempat</p>
                 <button type="button" class="btn" @click="buka">Buka Undangan</button>
             </div>
-            <span class="caption">JOGLO HERITAGE · SELARAS</span>
+            <span class="caption">JOGLO HERITAGE · HELORABOOTH</span>
         </header>
 
         <main v-if="ready" id="isi">
@@ -418,7 +418,7 @@ onBeforeUnmount(() => { clearTimeout(timer); io?.disconnect() })
                 <p>Terima kasih telah menjadi bagian dari cerita dan kebahagiaan kami.</p>
                 <h2>{{ groomNick }} &amp; {{ brideNick }}</h2>
                 <button id="ulang" type="button" @click="replay">↻ Putar kembali pembukaan</button>
-                <span class="cap">JOGLO HERITAGE · SELARAS</span>
+                <span class="cap">JOGLO HERITAGE · HELORABOOTH</span>
             </footer>
         </main>
 

@@ -432,3 +432,4 @@ onBeforeUnmount(() => { clearTimeout(timer); io?.disconnect() })
 </template>
 
 <style scoped src="~/assets/css/joglo.css"></style>
+<style scoped src="~/assets/css/helora.css"></style>

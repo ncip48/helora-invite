@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+/* Warna: cokelat-emas menjadi sogan, marun, emas prada */
+.tpl-joglo {
+    --utama: #3b2314;
+    --aksen: #7a1f1f;
+    --dasar: #f3e6c8;
+    --garis: #b8862f;
+    background: var(--dasar);
+    color: var(--utama);
+    font-family: Karla, sans-serif
+}
+
+#isi {
+    background: linear-gradient(180deg, #e8d3a6, var(--dasar) 30%)
+}
+
+/* Huruf */
+.tpl-joglo h1,
+.tpl-joglo h2,
+.tpl-joglo h3,
+.note,
+.dan,
+.no,
+.bln,
+#angka strong {
+    font-family: Marcellus, serif
+}
+
+.q-kotak h2 {
+    font-family: Karla, sans-serif
+}
+
+.note,
+.dan,
+.no {
+    font-style: normal
+}
+
+.eyebrow {
+    color: var(--aksen);
+    letter-spacing: 1.5px
+}
+
+/* Tombol bentuk pil */
+.btn {
+    background: var(--aksen);
+    border-color: #d9a441;
+    border-radius: 999px
+}
+
+.outline-btn {
+    background: transparent;
+    color: var(--utama)
+}
+
+/* Bentuk: lengkung kubah diganti sudut daun */
+.potret {
+    border-radius: 90px 14px;
+    border-color: #e8d3a6;
+    outline-color: var(--garis)
+}
+
+.q-foto {
+    border-radius: 70px 12px;
+    border-color: var(--garis);
+    background: #e8d3a6
+}
+
+.acara,
+.kado,
+.q-kotak,
+#ucapan article {
+    border-radius: 36px 8px;
+    border-color: var(--garis);
+    background: #fbf3df
+}
+
+.kisah-foto,
+#galeri button {
+    border-radius: 32px 6px
+}
+
+.field {
+    border-radius: 14px;
+    border-color: var(--garis)
+}
+
+/* Panel pembuka */
+.j-panel {
+    border-radius: 120px 20px;
+    border-color: var(--garis);
+    background: #fbf3dff2;
+    box-shadow: inset 0 0 0 6px #e8d3a6, 0 12px 40px #3b231430
+}
+
+.j-cover {
+    background: linear-gradient(#f3e6c8ee, #f3e6c8aa 60%, #0000)
+}
+
+/* Ilustrasi digeser warnanya agar senada */
+.j-scene img,
+.orn img,
+.gn {
+    filter: saturate(1.25) contrast(1.08)
+}
+
+.orang::before,
+.orang::after,
+.wing {
+    filter: saturate(1.25) contrast(1.08)
+}
+
+/* Ornamen lebih tenang: tanpa kupu-kupu, daun gugur, dan tekstur */
+.bugs,
+.fall,
+#couple::before {
+    display: none
+}
+
+.orn .tl,
+.orn .br {
+    display: none
+}
+
+/* Save the Date: simpel, tanggal menyamping, rata kiri */
+#hitung {
+    background: #2a160c;
+    color: #fbf3df
+}
+
+#hitung .teduh {
+    background: linear-gradient(#2a160c00 30%, #2a160cd9 65%, #2a160cfa)
+}
+
+#hitung .isi-h {
+    text-align: left
+}
+
+#hitung .eyebrow {
+    color: #e6bd6a;
+    letter-spacing: 4px;
+    font-size: 11px
+}
+
+#hitung .tgl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    align-items: center;
+    margin: 12px 0 22px;
+    color: #fbf3df
+}
+
+#hitung .hr {
+    grid-row: span 2;
+    font-size: 76px;
+    line-height: 1;
+    padding-right: 16px;
+    border-right: 1px solid #e6bd6a
+}
+
+#hitung .bln {
+    align-self: end;
+    font-size: 30px;
+    line-height: 1.2
+}
+
+#hitung .thn {
+    align-self: start;
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 6px;
+    color: #e6bd6a
+}
+
+.batang,
+.ukir {
+    display: none
+}
+
+#angka {
+    border-top: 1px solid #e6bd6a66;
+    padding-top: 14px;
+    text-align: center
+}
+
+#angka div+div {
+    border-left: 1px solid #e6bd6a44
+}
+
+#angka strong {
+    font-size: 30px;
+    color: #e6bd6a
+}
+
+#jeda {
+    color: #fbf3df
+}
+
+footer.sec {
+    background: linear-gradient(#f3e6c8f0, #e3c98ff0), url(/themes/joglo/forest.webp) 50%/cover
+}

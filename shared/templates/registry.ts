@@ -267,6 +267,12 @@ export const RENDERERS = {
     description: 'Tema islam minimalist.',
     supportedSections: SECTION_IDS,
     defaultConfig: modernDefaults,
+  }, 'editorial-theme': {
+    key: 'editorial-theme',
+    name: 'Editorial Theme',
+    description: 'Tema newspaper.',
+    supportedSections: SECTION_IDS,
+    defaultConfig: modernDefaults,
   },
 } as const satisfies Record<string, RendererDefinition>
 

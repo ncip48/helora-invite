@@ -10,6 +10,7 @@ import Joglo from './templates/Joglo.vue'
 import FeedTheme from './templates/FeedTheme.vue'
 import BoardingTheme from './templates/BoardingTheme.vue'
 import IslamiTheme from './templates/IslamiTheme.vue'
+import EditorialTheme from './templates/EditorialTheme.vue'
 
 /** Pemetaan renderer registry → komponen. Kunci tak dikenal jatuh ke Classic Elegant. */
 const COMPONENTS = {
@@ -22,6 +23,7 @@ const COMPONENTS = {
   'feed-theme': FeedTheme,
   'boarding-theme': BoardingTheme,
   'islami-minimalist': IslamiTheme,
+  'editorial-theme': EditorialTheme,
 } as const
 
 const props = defineProps<{
